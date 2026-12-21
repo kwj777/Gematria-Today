@@ -1,0 +1,65 @@
+# Gematria.Today
+
+> Gematria.Today is an English gematria calculator and learning site. It calculates gematria values for words, phrases and names across seven English ciphers, explains how gematria works, and has charts for Hebrew and English letter values.
+
+The site's own English cipher gives A=6 through Z=156. Calculators are free; a free account saves searches, and supporters get deeper research tools and a members' forum.
+
+## Calculators
+
+- [Gematria.Today: Gematria Calculator, Name Meaning and Blog](https://gematria.today/): Use Gematria.Today to calculate English gematria values, compare names, explore related words, and read curated blog insights in one place.
+- [English Gematria Calculator](https://gematria.today/calculator.html): Calculate English gematria values for words and phrases, then explore related matches and shared number patterns.
+- [Multi-Cipher Gematria Calculator](https://gematria.today/multi-cipher-calculator.html): Calculate values for a word or phrase across all seven canonical English gematria ciphers, or pick a single cipher of your choice.
+- [Gematria Name Calculator](https://gematria.today/name-calculator.html): Find the English gematria value of your name. See every letter's value, the total for each name, its digital root, and the words that share your number.
+- [Tools](https://gematria.today/tools.html): Pick a gematria research tool: the Calculator for words and phrases, the Name Calculator for personal names, SiteSeeker to search the site, or GemaBot for conversational analysis.
+
+## Learn gematria
+
+- [666 in Gematria: The Number of the Beast](https://gematria.today/666-gematria.html): 666 in gematria, worked out: Revelation 13:18, the Greek numerals, the 616 variant, the Nero Caesar reading letter by letter, and words that total 666.
+- [Bible Names in English Gematria](https://gematria.today/bible-names-gematria.html): The English gematria values of 45 Bible names and terms, from God, Jesus and Messiah to Babylon and Revelation, with a letter-by-letter page for each and the values they share.
+- [Gematria Definitions: Glossary of Terms for New Users](https://gematria.today/definitions.html): Plain-language glossary of gematria terms — the English (Base-6) cipher used here, letter values, clusters, matches, and research vocabulary used across Gematria.Today.
+- [FAQ](https://gematria.today/faq.html): Find answers about the gematria calculators, membership features, and how to navigate Gematria.Today.
+- [Level 0: Start with a Free Account](https://gematria.today/gematria-account-setup.html): Beginner learning path Level 0: why creating a free account improves consistency, saved history, and step-by-step gematria learning progress.
+- [Gematria Basics (Level 1): Entering Text Consistently](https://gematria.today/gematria-basics.html): Level 1 of the Gematria.Today beginner learning path: entering text consistently, building a comparison set, and what a calculator result gives you to work with.
+- [Gematria Cipher Chart: 7 English Ciphers A–Z](https://gematria.today/gematria-cipher-chart.html): Gematria cipher chart for English: every letter A–Z in Ordinal, Reverse Ordinal, both reductions, Sumerian (A=6 to Z=156), Reverse Sumerian and Jewish / Latin.
+- [Gematria Guide: Calculator, Name Analysis, and Results Clusters](https://gematria.today/gematria-guide.html): Evergreen gematria pillar page covering calculators, name analysis, results clustering, and premium research workflows.
+- [Name Analysis: Level 3 Gematria Workflow](https://gematria.today/gematria-name-analysis.html): Level 3 beginner guide for name-based gematria analysis, formatting controls, and sample results review.
+- [Pattern Grouping: Level 2 Gematria Workflow](https://gematria.today/gematria-pattern-grouping.html): Level 2 guide for grouping gematria patterns, validating clusters, and reducing false positives before interpretation.
+- [Hebrew Gematria Chart: Letter Values 1–400](https://gematria.today/hebrew-gematria-chart.html): A Hebrew gematria chart of all 22 letters and their values from 1 to 400 (mispar hechrachi), the five final forms, numbers above 400, and worked examples.
+- [How to Use Gematria: A Practical Guide to the Calculator](https://gematria.today/how-to-use-gematria.html): How to use a gematria calculator step by step: the A=6 to Z=156 letter values, what the total, digital root and base root mean, and how to tell a real pattern from arithmetic that had to happen.
+- [What Is Gematria? Meaning and How It Works](https://gematria.today/what-is-gematria.html): What is gematria? Giving each letter a number and adding up words. Its meaning, Hebrew and Greek roots, how it works, and what a match cannot show.
+
+## Blog
+
+- [Gematria Blog: Research Workflows, Methodology & Insights](https://gematria.today/blog.html): Explore gematria research workflows, trusted methodology notes, and interconnected tools from Gematria.Today.
+- [A Beginner's Gematria Research Checklist (Before You Draw Conclusions)](https://gematria.today/blog/a-beginner-s-gematria-research-checklist-before-you-draw-conclusions): Use this 10-step checklist to test patterns, reduce bias, and build stronger gematria conclusions from themed word sets.
+- [Base-Rooted Words?](https://gematria.today/blog/base-rooted-words): A base-rooted word is one whose gematria value consistently reduces to the same digital root as the base used, revealing a stable numerical alignment across systems.
+- [Combining Full Totals, Digital Roots, and Base-Rooted Words](https://gematria.today/blog/combining-full-totals-digital-roots-and-base-rooted-words): A follow-up that adds base-rooted words as the third layer alongside full totals and digital roots, with a combined workflow you can run end to end.
+- [Determining the Identity of the Beast - Rev. 13](https://gematria.today/blog/determining-identity-of-the-beast-rev-13): A structured framework for testing Revelation 13 candidates using English gematria, digital roots, and base-root word clusters instead of isolated matches.
+- [Digital Roots and Their Significance in Gematria](https://gematria.today/blog/digital-roots-in-gematria): See how digital roots offer a quick pattern layer for comparing words, names, and phrases in gematria work.
+- [Digital Roots vs. Full Totals: When Each Wins](https://gematria.today/blog/digital-roots-vs-full-totals-when-each-wins): A practical guide for choosing between full gematria totals and digital roots, and how to use both layers together without overreaching on a match.
+- [Ancient Foundations — Hebrew Gematria and Greek Isopsephy](https://gematria.today/blog/english-gematria-ancient-foundations-hebrew-greek): Post 2 of 6. The conceptual template for English gematria was complete long before English existed: letters that were already numerals, rabbinic exegesis, and Greek isopsephic examples such as Iesous = 888.
+- [The Cipher Atlas — Baconian Cipher (Simple vs Kaye)](https://gematria.today/blog/english-gematria-cipher-atlas-baconian): Post 7 of 8. Francis Bacon's biliteral cipher is not a gematria — it encodes letters as five-place binary sequences. This post explains the construction, the Simple and Kaye count ciphers often filed under its name, and the Friedmans' demolition of Baconian overreading.
+- [The Cipher Atlas — Choosing and Combining Ciphers](https://gematria.today/blog/english-gematria-cipher-atlas-choosing-and-combining): Post 8 of 8. Seven ciphers in, the question becomes which combinations are genuinely independent. This post lays out the base four, the dependent ciphers, the genuinely independent additions, and a practical workflow for cross-cipher analysis.
+- [The Cipher Atlas — English Sumerian / Agrippan ×6 (A = 6 to Z = 156)](https://gematria.today/blog/english-gematria-cipher-atlas-english-sumerian): Post 5 of 8. English Sumerian is Simple Ordinal multiplied by six. This post covers the arithmetic, the calculator-era branding, and the reason a scaled cipher carries no information that the underlying baseline does not already carry.
+- [The Cipher Atlas — Full Reduction / Pythagorean (1 to 9)](https://gematria.today/blog/english-gematria-cipher-atlas-full-reduction): Post 3 of 8. Full Reduction — A–I as 1–9, J–R as 1–9 again, S–Z as 1–8 — collapses the alphabet into nine buckets. This post covers its arithmetic, its Pythagorean branding, and the trade-offs of compression.
+- [The Cipher Atlas — Jewish / Latin Cipher (1–9, 10–90, 100–800)](https://gematria.today/blog/english-gematria-cipher-atlas-jewish-latin): Post 6 of 8. The Jewish / Latin cipher ports the Hebrew alephbet's three-band 1–9, 10–90, 100+ structure onto English. This post explains the construction, the partly reconstructive history, and why this is the first cipher in the series that is genuinely independent of Simple Ordinal.
+- [The Cipher Atlas — Reverse Full Reduction](https://gematria.today/blog/english-gematria-cipher-atlas-reverse-full-reduction): Post 4 of 8. Reverse Full Reduction completes the "base four" matrix — direction times compression — and is the most commonly miscounted cipher in standard calculator menus.
+- [The Cipher Atlas — Reverse Ordinal (A = 26 to Z = 1)](https://gematria.today/blog/english-gematria-cipher-atlas-reverse-ordinal): Post 2 of 8. Reverse Ordinal — A = 26, B = 25, … Z = 1 — mirrors Simple Ordinal across the alphabet. This post explains the pairing rule, why mirrored ciphers exist at all, and how to use Reverse Ordinal without double-counting.
+- [The Cipher Atlas — Simple Ordinal (A = 1 to Z = 26)](https://gematria.today/blog/english-gematria-cipher-atlas-simple-ordinal): Post 1 of 8. Simple Ordinal — A = 1, B = 2, … Z = 26 — is the baseline that every other English gematria cipher reacts to. This post covers its arithmetic, its historical position, and when it is and isn't the right tool.
+- [Methodological Cautions — Confirmation Bias, Apophenia, and the Bacon Lesson](https://gematria.today/blog/english-gematria-methodological-cautions): Post 6 of 6. Scholars of religion, cryptology, and psychology have raised real cautions about loose letter-mystical inference. The fix is not dismissal but careful differentiation between documented use, coherent systems, and modern overreading.
+- [Renaissance Crossroads — Agrippa and the Baconian Cipher](https://gematria.today/blog/english-gematria-renaissance-agrippa-bacon): Post 3 of 6. Agrippa supplied the warrant for treating non-Hebrew alphabets as magically meaningful. Bacon contributed a biliteral cipher that is not gematria but was later folded in with it.
+- [Thelema and the Calculator Era — English Qaballa to Modern Ciphers](https://gematria.today/blog/english-gematria-thelema-and-calculator-era): Post 5 of 6. The twentieth century added a permuted English alphabet (English Qaballa); the twenty-first century stabilized a modular cipher menu — including "English Sumerian" (ordinal × 6) — on calculator sites.
+- [The Victorian Revival — Mathers, Waite, the Golden Dawn, and Cheiro](https://gematria.today/blog/english-gematria-victorian-revival-cheiro): Post 4 of 6. The Victorian and Edwardian occult revival is where English-language adaptations thickened into a recognizable field, from Mathers and Waite to the Golden Dawn and Cheiro's mass-market name numerology.
+- [Exploring “Three-Based” Words and Repeating Number Patterns](https://gematria.today/blog/exploring-three-based-words-and-repeating-number-patterns): Three-based words reveal repeating numerical patterns across different gematria systems
+- [History of English Gematria — An Overview](https://gematria.today/blog/history-of-english-gematria-overview): A six-part series opener: English gematria is not one inherited system but a family of practices stitched together from Hebrew and Greek roots, Renaissance cabala, Victorian occultism, Thelema, and modern calculator culture.
+- [How to spot repeating number themes across related words](https://gematria.today/blog/repeating-number-themes): A practical guide to grouping words by root idea, comparing totals, and deciding which matches are worth deeper study.
+- [Why is English gematria relevant?](https://gematria.today/blog/why-is-english-gematria-relevant): English gematria applies numbers to explore patterns in modern language.
+
+## Optional
+
+- [Accessibility](https://gematria.today/accessibility.html): Review Gematria.Today accessibility commitments and the steps taken to improve inclusive site navigation.
+- [Contact](https://gematria.today/contact.html): Contact Gematria.Today for questions, support, and platform feedback related to gematria tools and content.
+- [Disclaimer](https://gematria.today/disclaimer.html): Read the Gematria.Today disclaimer for content limitations, interpretation guidance, and user responsibility.
+- [Privacy Policy](https://gematria.today/privacy.html): Review how Gematria.Today handles data, privacy, and account information across public and member features.
+- [Terms of Use](https://gematria.today/terms.html): Read the Gematria.Today terms of use governing access to gematria calculators, membership, and site content.
+

@@ -492,7 +492,7 @@ test('the head copies the template and targets the page\'s queries', () => {
   const lead = visibleText(SOURCE.match(/<p class="lead[^"]*">([\s\S]*?)<\/p>/)[1]);
   assert.match(lead, /^This Hebrew gematria chart gives the numerical value of every Hebrew letter/);
   assert.match(lead, /mispar hechrachi/);
-  says('By the Gematria.Today Editorial Team · Updated October 27, 2026');
+  says('By Kevin, Lunar Web Studio · Updated October 27, 2026');
   assert.ok(SOURCE.includes('<time datetime="2026-10-27">October 27, 2026</time>'));
 });
 

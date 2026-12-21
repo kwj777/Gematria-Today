@@ -16,6 +16,7 @@ The site's own English cipher gives A=6 through Z=156. Calculators are free; a f
 
 - [666 in Gematria: The Number of the Beast](https://gematria.today/666-gematria.html): 666 in gematria, worked out: Revelation 13:18, the Greek numerals, the 616 variant, the Nero Caesar reading letter by letter, and words that total 666.
 - [Bible Names in English Gematria](https://gematria.today/bible-names-gematria.html): The English gematria values of 45 Bible names and terms, from God, Jesus and Messiah to Babylon and Revelation, with a letter-by-letter page for each and the values they share.
+- [English Ordinal vs English Gematria (Simple vs Sumerian)](https://gematria.today/english-ordinal-vs-english-gematria.html): English Ordinal (Simple gematria) counts A=1 to Z=26; English Gematria (Sumerian) counts A=6 to Z=156. Every total is six times the other, so matches never differ.
 - [Gematria Definitions: Glossary of Terms for New Users](https://gematria.today/definitions.html): Plain-language glossary of gematria terms — the English (Base-6) cipher used here, letter values, clusters, matches, and research vocabulary used across Gematria.Today.
 - [FAQ](https://gematria.today/faq.html): Find answers about the gematria calculators, membership features, and how to navigate Gematria.Today.
 - [Level 0: Start with a Free Account](https://gematria.today/gematria-account-setup.html): Beginner learning path Level 0: why creating a free account improves consistency, saved history, and step-by-step gematria learning progress.
@@ -57,6 +58,7 @@ The site's own English cipher gives A=6 through Z=156. Calculators are free; a f
 
 ## Optional
 
+- [About Gematria.Today](https://gematria.today/about.html): Who runs the site (Kevin, developer at Lunar Web Studio LLC), when it started, how its numbers are checked, and how it is paid for.
 - [Accessibility](https://gematria.today/accessibility.html): Review Gematria.Today accessibility commitments and the steps taken to improve inclusive site navigation.
 - [Contact](https://gematria.today/contact.html): Contact Gematria.Today for questions, support, and platform feedback related to gematria tools and content.
 - [Disclaimer](https://gematria.today/disclaimer.html): Read the Gematria.Today disclaimer for content limitations, interpretation guidance, and user responsibility.

@@ -30,6 +30,8 @@ export const STATIC_PATHS = Object.freeze([
   '/gematria-results.html',
   '/how-to-use-gematria.html',
   '/bible-names-gematria.html',
+  '/english-ordinal-vs-english-gematria.html',
+  '/about.html',
   '/what-is-gematria.html',
   '/gematria-cipher-chart.html',
   '/hebrew-gematria-chart.html',

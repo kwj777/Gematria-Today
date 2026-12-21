@@ -190,6 +190,12 @@
   force = true
 
 [[redirects]]
+  from = "/about"
+  to = "/about.html"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/accessibility"
   to = "/accessibility.html"
   status = 301
@@ -312,6 +318,12 @@
 [[redirects]]
   from = "/disclaimer"
   to = "/disclaimer.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/english-ordinal-vs-english-gematria"
+  to = "/english-ordinal-vs-english-gematria.html"
   status = 301
   force = true
 

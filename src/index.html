@@ -113,12 +113,23 @@
             "@id": "https://gematria.today/#organization",
             "name": "Gematria.Today",
             "url": "https://gematria.today/",
+            "parentOrganization": { "@type": "Organization", "name": "Lunar Web Studio LLC", "url": "https://lunarwebstudio.com/" },
             "logo": {
               "@type": "ImageObject",
               "url": "https://gematria.today/apple-touch-icon.png",
               "width": 180,
               "height": 180
             }
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://gematria.today/#webpage",
+            "url": "https://gematria.today/",
+            "name": "Gematria.Today | Gematria Calculator, Name Meaning & Blog",
+            "isPartOf": { "@id": "https://gematria.today/#website" },
+            "about": { "@id": "https://gematria.today/#organization" },
+            "dateModified": "2026-12-21",
+            "author": {"@type": "Person", "@id": "https://gematria.today/about.html#kevin", "name": "Kevin", "jobTitle": "Developer", "url": "https://gematria.today/about.html", "worksFor": {"@type": "Organization", "name": "Lunar Web Studio LLC", "url": "https://lunarwebstudio.com/"}}
           },
           {
             "@type": "WebSite",
@@ -133,6 +144,62 @@
                 "urlTemplate": "https://gematria.today/calculator.html?query={search_term_string}"
               },
               "query-input": "required name=search_term_string"
+            }
+          }
+        ]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is Gematria.Today?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A free English gematria calculator and learning site. It adds up the letters of words, phrases and names, lists the words that share a total, compares seven English ciphers, and explains how gematria works in guides and in Hebrew and English letter charts."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Gematria.Today free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The calculators, charts and guides are free to use without an account. A free account saves your searches and adds related words; supporters pay $19 a year for GemaBot, Premium Research and the supporter forum."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which gematria cipher does Gematria.Today use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Its main calculator uses English Gematria, also called Sumerian: A = 6, B = 12 and so on to Z = 156. The multi-cipher calculator adds six more English ciphers, including English Ordinal (A = 1 to Z = 26), and the Hebrew gematria chart covers the 22 Hebrew letters."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I calculate the gematria of my name?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Type it into the name calculator. It scores up to three names separately and shows each letter’s value, each total with its digital root, and the words that share the number."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can gematria prove or predict anything?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. A shared total shows only that two words add up the same under one letter table. Nothing on this site is a prediction or advice, and how to use gematria explains how to check whether a pattern beats chance."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Who makes Gematria.Today?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Kevin, a developer at Lunar Web Studio LLC, builds and maintains it. The site started in February 2026 as EndTimes.Today and took its current name in May 2026. About Gematria.Today has the details."
             }
           }
         ]
@@ -155,7 +222,7 @@
             <div class="col-lg-6">
               <span class="section-kicker d-block mb-2">Quick Calculator</span>
               <h1 id="homeHeroTitle" class="display-5 fw-bold mb-3">Every word has a number.</h1>
-              <p id="homeHeroLead" class="lead mb-0">Calculate any word's gematria value, then explore the words and patterns it connects to.</p>
+              <p id="homeHeroLead" class="lead mb-0">Gematria.Today is a free English gematria calculator. Type a word, phrase or name and it adds up the letters (A&nbsp;=&nbsp;6 to Z&nbsp;=&nbsp;156 by default), then lists the words that share the total. It also compares seven English ciphers, and its guides and charts explain how gematria works and what a match can and cannot show.</p>
             </div>
             <div class="col-lg-6">
               <div class="hero-quick-calc" role="group" aria-labelledby="heroQuickCalcLabel" data-state="empty">
@@ -362,6 +429,29 @@
           </div>
         </section>
 
+        <section id="faq" class="content-panel p-4 p-lg-5 mb-5" aria-labelledby="faq-heading">
+          <h2 id="faq-heading" class="h4 mb-3">Gematria.Today in brief</h2>
+          <dl class="mb-0">
+            <dt class="h6 mt-3">What is Gematria.Today?</dt>
+            <dd>A free English gematria calculator and learning site. It adds up the letters of words, phrases and names, lists the words that share a total, compares seven English ciphers, and explains how gematria works in guides and in Hebrew and English letter charts.</dd>
+
+            <dt class="h6 mt-3">Is Gematria.Today free?</dt>
+            <dd>The calculators, charts and guides are free to use without an account. A <a href="/member.html">free account</a> saves your searches and adds related words; supporters pay $19 a year for GemaBot, Premium Research and the supporter forum.</dd>
+
+            <dt class="h6 mt-3">Which gematria cipher does Gematria.Today use?</dt>
+            <dd>Its main calculator uses English Gematria, also called Sumerian: A&nbsp;=&nbsp;6, B&nbsp;=&nbsp;12 and so on to Z&nbsp;=&nbsp;156. The <a href="/multi-cipher-calculator.html">multi-cipher calculator</a> adds six more English ciphers, including English Ordinal (A&nbsp;=&nbsp;1 to Z&nbsp;=&nbsp;26), and the <a href="/hebrew-gematria-chart.html">Hebrew gematria chart</a> covers the 22 Hebrew letters.</dd>
+
+            <dt class="h6 mt-3">How do I calculate the gematria of my name?</dt>
+            <dd>Type it into the <a href="/name-calculator.html">name calculator</a>. It scores up to three names separately and shows each letter&rsquo;s value, each total with its digital root, and the words that share the number.</dd>
+
+            <dt class="h6 mt-3">Can gematria prove or predict anything?</dt>
+            <dd>No. A shared total shows only that two words add up the same under one letter table. Nothing on this site is a prediction or advice, and <a href="/how-to-use-gematria.html">how to use gematria</a> explains how to check whether a pattern beats chance.</dd>
+
+            <dt class="h6 mt-3">Who makes Gematria.Today?</dt>
+            <dd>Kevin, a developer at Lunar Web Studio LLC, builds and maintains it. The site started in February 2026 as EndTimes.Today and took its current name in May 2026. <a href="/about.html">About Gematria.Today</a> has the details.</dd>
+          </dl>
+          <p class="small text-muted mt-4 mb-0 border-top pt-3">By <a href="/about.html">Kevin, Lunar Web Studio</a> &middot; Last updated <time datetime="2026-12-21">December 21, 2026</time></p>
+        </section>
       </div>
     </main>
 {% footer %}

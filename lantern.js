@@ -9,19 +9,19 @@
 (function () {
   // Only the live site counts: not local copies or Netlify's deploy previews.
   if (window.location.hostname.replace(/^www\./, "") !== "gematria.today") return;
-  var nav = window.navigator;
+  const nav = window.navigator;
   if (nav.globalPrivacyControl === true || nav.doNotTrack === "1") return;
   try {
-    var mark = /[?&]count-me=(on|off)\b/.exec(window.location.search);
+    const mark = /[?&]count-me=(on|off)\b/.exec(window.location.search);
     if (mark) window.localStorage.setItem("count-me", mark[1]);
     if (window.localStorage.getItem("count-me") === "off") return;
   } catch {
     // Local storage blocked: count the visit without remembering it.
   }
-  var PRIVATE = /^\/(admin|secure)/;
+  const PRIVATE = /^\/(admin|secure)/;
   if (PRIVATE.test(window.location.pathname)) return;
   if (window.posthog) return;
-  var ph = (window.posthog = []);
+  const ph = (window.posthog = []);
   ph._i = [
     [
       "phc_o5TRrdCs9jNBJxURw2KoyF9FeSRUiUfQZ2tzCYDhpzwK",
@@ -45,12 +45,12 @@
           if (event && event.properties) {
             delete event.properties.title;
             delete event.properties.$title;
-            var props = event.properties;
+            const props = event.properties;
             if (typeof props.$current_url === "string") props.$current_url = props.$current_url.split(/[?#]/)[0];
             if (typeof props.$referrer === "string") {
               props.$referrer = props.$referrer.split(/[?#]/)[0];
               try {
-                var from = new URL(props.$referrer);
+                const from = new URL(props.$referrer);
                 if (from.host === window.location.host && PRIVATE.test(from.pathname)) props.$referrer = from.origin + "/";
               } catch {}
             }
@@ -61,7 +61,7 @@
       "posthog",
     ],
   ];
-  var s = document.createElement("script");
+  const s = document.createElement("script");
   s.async = true;
   s.src = "/lantern/static/array.js";
   document.head.appendChild(s);

@@ -1,4 +1,3 @@
-{%- set d = ordinalVsGematria -%}
 <!doctype html>
 <html lang="en">
   <head>
@@ -91,7 +90,7 @@
             "name": "Is English Gematria the same as Sumerian?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "On this site, yes. The A = 6 to Z = 156 table is called English Gematria (Base-6) on the main calculator and Sumerian on the multi-cipher calculator. Other calculator sites label their ciphers differently, so check the letter values rather than the name."
+              "text": "On this site, yes. The A = 6 to Z = 156 table is called English Gematria (Base-6) on the main calculator and Sumerian on the multi-cipher calculator. Gematrix.org uses the same names: its English Gematria is this A = 6 table and its Simple Gematria is English Ordinal. Other sites label ciphers differently, so check the letter values rather than the name."
             }
           },
           {
@@ -125,6 +124,7 @@
   <body>
     <a class="skip-link" href="#mainContent">Skip to main content</a>
 {% nav %}
+{%- set d = ordinalVsGematria %}
 
     <main id="mainContent" class="py-5">
       <div class="container">
@@ -197,7 +197,7 @@
             <dd>Yes. Both names mean the same table, A&nbsp;=&nbsp;1, B&nbsp;=&nbsp;2 and so on to Z&nbsp;=&nbsp;26. The site&rsquo;s <a href="/definitions.html#defn-english-ordinal-simple-english-gematria">glossary</a> files it as English Ordinal (Simple English Gematria).</dd>
 
             <dt class="h6 mt-3">Is English Gematria the same as Sumerian?</dt>
-            <dd>On this site, yes. The A&nbsp;=&nbsp;6 to Z&nbsp;=&nbsp;156 table is called English Gematria (Base-6) on the main calculator and Sumerian on the multi-cipher calculator. Other calculator sites label their ciphers differently, so check the letter values rather than the name.</dd>
+            <dd>On this site, yes. The A&nbsp;=&nbsp;6 to Z&nbsp;=&nbsp;156 table is called English Gematria (Base-6) on the main calculator and Sumerian on the multi-cipher calculator. Gematrix.org uses the same names: its English Gematria is this A&nbsp;=&nbsp;6 table and its Simple Gematria is English Ordinal. Other sites label ciphers differently, so check the letter values rather than the name.</dd>
 
             <dt class="h6 mt-3">How do I convert between English Ordinal and English Gematria?</dt>
             <dd>Multiply an English Ordinal total by six to get the English Gematria total, or divide an English Gematria total by six to get the English Ordinal one. GEMATRIA is {{ d.example.ordinal }} in English Ordinal and {{ d.example.gematria }} in English Gematria.</dd>

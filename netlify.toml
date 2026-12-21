@@ -364,6 +364,12 @@
   force = true
 
 [[redirects]]
+  from = "/gematria-calculators-compared"
+  to = "/gematria-calculators-compared.html"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/gematria-cipher-chart"
   to = "/gematria-cipher-chart.html"
   status = 301
@@ -390,6 +396,12 @@
 [[redirects]]
   from = "/gematria-results"
   to = "/gematria-results.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/gematria-today-vs-gematrix"
+  to = "/gematria-today-vs-gematrix.html"
   status = 301
   force = true
 

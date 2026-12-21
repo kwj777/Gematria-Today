@@ -100,6 +100,7 @@ const FOOTER_SECTION_BY_FILE = {
   'why-english-gematria.html': 'learn',
   'english-ordinal-vs-english-gematria.html': 'learn',
   'about.html': 'home',
+  'gematria-calculators-compared.html': 'tools',
   'accessibility.html': 'legal',
   'contact.html': 'legal',
   'disclaimer.html': 'legal',

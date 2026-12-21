@@ -32,7 +32,7 @@ function jsonLdNodes(html) {
 // Pages whose opening paragraph is the direct answer to the question the page
 // targets. The comparison page is built from template values, so its lead is
 // checked in its own test below.
-const DIRECT_ANSWER_PAGES = ['index.html', 'calculator.html', 'multi-cipher-calculator.html', 'name-calculator.html', 'about.html'];
+const DIRECT_ANSWER_PAGES = ['index.html', 'calculator.html', 'multi-cipher-calculator.html', 'name-calculator.html', 'about.html', 'gematria-calculators-compared.html'];
 
 for (const page of DIRECT_ANSWER_PAGES) {
   test(`${page} opens with a 40 to 60 word direct answer`, () => {
@@ -105,4 +105,22 @@ test('the English Ordinal vs English Gematria page is built from the engines, no
   const html = read('english-ordinal-vs-english-gematria.html');
   assert.doesNotMatch(html.slice(html.indexOf('<main')), /<td>\d+<\/td>/, 'table cells must come from the data file');
   assert.match(html, /<link rel="canonical" href="https:\/\/gematria\.today\/english-ordinal-vs-english-gematria\.html" \/>/);
+});
+
+test('the calculator comparison quotes this site\'s own values correctly', async () => {
+  // Gematrix.org's numbers (LIGHT = 336 English, 56 Simple, 144 Jewish with
+  // T = 100) were read off its public result page on December 21, 2026 and
+  // cannot be recomputed here; this site's side of every claim can.
+  const { calculateCipher } = await import('../page-scripts/multi-cipher-engine.mjs');
+  const html = read('gematria-calculators-compared.html');
+  assert.equal(calculateCipher('LIGHT', 'sumerian').total, 336);
+  assert.equal(calculateCipher('LIGHT', 'english-ordinal').total, 56);
+  assert.equal(calculateCipher('LIGHT', 'jewish-latin').total, 254);
+  assert.equal(calculateCipher('T', 'jewish-latin').total, 200);
+  // Omni Calculator's own worked examples, which the page says come out the same here.
+  assert.equal(calculateCipher('Omni Calculator', 'sumerian').total, 942);
+  assert.equal(calculateCipher('Gematria', 'english-ordinal').total, 74);
+  for (const claim of ['254 in Gematria.Today&rsquo;s Jewish / Latin cipher, which counts T as 200']) {
+    assert.ok(html.includes(claim), `page no longer says: ${claim}`);
+  }
 });

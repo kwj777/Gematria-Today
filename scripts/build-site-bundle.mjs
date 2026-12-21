@@ -14,6 +14,8 @@ import { join } from 'node:path';
 const ROOT = process.cwd();
 const SOURCES = [
   'analytics-bootstrap.js',
+  // Anonymous page views in PostHog, through the site's own /lantern relay.
+  'lantern.js',
   'preload-stylesheet.js',
   'cookie-consent.js',
   'ui-feedback.js',

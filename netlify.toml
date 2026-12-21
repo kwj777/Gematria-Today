@@ -400,12 +400,6 @@
   force = true
 
 [[redirects]]
-  from = "/gematria-today-vs-gematrix"
-  to = "/gematria-today-vs-gematrix.html"
-  status = 301
-  force = true
-
-[[redirects]]
   from = "/hebrew-gematria-chart"
   to = "/hebrew-gematria-chart.html"
   status = 301

@@ -10,6 +10,7 @@ The site's own English cipher gives A=6 through Z=156. Calculators are free; a f
 - [English Gematria Calculator](https://gematria.today/calculator.html): Calculate English gematria values for words and phrases, then explore related matches and shared number patterns.
 - [Multi-Cipher Gematria Calculator](https://gematria.today/multi-cipher-calculator.html): Calculate values for a word or phrase across all seven canonical English gematria ciphers, or pick a single cipher of your choice.
 - [Gematria Name Calculator](https://gematria.today/name-calculator.html): Find the English gematria value of your name. See every letter's value, the total for each name, its digital root, and the words that share your number.
+- [Gematria Calculators Compared](https://gematria.today/gematria-calculators-compared.html): Gematrix.org, Omni Calculator, Gematrinator and Gematria.Today side by side: ciphers, matching words, other tools, named authors and cost. English and Simple values agree; Jewish tables differ.
 - [Tools](https://gematria.today/tools.html): Pick a gematria research tool: the Calculator for words and phrases, the Name Calculator for personal names, SiteSeeker to search the site, or GemaBot for conversational analysis.
 
 ## Learn gematria

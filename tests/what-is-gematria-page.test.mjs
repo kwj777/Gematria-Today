@@ -144,7 +144,7 @@ test('the head copies the template line for line and sets its own SEO tags', () 
 
   assert.equal(metaContent('name', 'robots'), 'index,follow,max-image-preview:large');
   assert.ok(HEAD.includes(`<link rel="canonical" href="${CANONICAL}" />`));
-  assert.equal(metaContent('name', 'author'), 'Gematria.Today Editorial Team');
+  assert.equal(metaContent('name', 'author'), 'Kevin, Lunar Web Studio');
   assert.equal(metaContent('name', 'last-updated'), '2026-10-27');
   assert.equal(metaContent('property', 'og:url'), CANONICAL);
   assert.equal(metaContent('property', 'og:title'), metaContent('name', 'twitter:title'));
@@ -180,7 +180,7 @@ test('the body follows the template skeleton and carries no inline script', () =
     '<main id="mainContent" class="py-5">',
     '<nav aria-label="Breadcrumb" class="mb-3">',
     '<section class="hero-panel hero-panel--compact p-4 p-lg-5 mb-4">',
-    '<address class="small text-muted mb-3 fst-normal">By the <a href="/disclaimer.html">Gematria.Today Editorial Team</a> &middot; Updated <time datetime="2026-10-27">October 27, 2026</time>',
+    '<address class="small text-muted mb-3 fst-normal">By <a href="/about.html">Kevin, Lunar Web Studio</a> &middot; Updated <time datetime="2026-10-27">October 27, 2026</time>',
     '<h2 class="h4 mb-3">Where to go next</h2>',
     '</main>',
     '{% footer %}',
@@ -264,7 +264,11 @@ test('the breadcrumb and article structured data describe this page', () => {
   assert.equal(article.dateModified, '2026-10-27');
   assert.equal(article.mainEntityOfPage, CANONICAL);
   assert.equal(article.image, metaContent('property', 'og:image'));
-  assert.equal(article.author.name, metaContent('name', 'author'));
+  // The byline names a person (Kevin, Lunar Web Studio); the schema names the
+  // same person and links to the About page that says who he is.
+  assert.equal(article.author['@type'], 'Person');
+  assert.equal(`${article.author.name}, Lunar Web Studio`, metaContent('name', 'author'));
+  assert.equal(article.author.url, 'https://gematria.today/about.html');
 });
 
 test('the FAQ structured data matches the visible questions and answers word for word', () => {

@@ -52,6 +52,71 @@
         ]
       }
     </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "English Gematria Calculator",
+        "url": "https://gematria.today/calculator.html",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "description": "Calculate the English gematria value of a word or phrase (A=6 to Z=156), or enter a multiple of six to list the words that share that value.",
+        "isAccessibleForFree": true,
+        "dateModified": "2026-12-21",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "author": {"@type": "Person", "@id": "https://gematria.today/about.html#kevin", "name": "Kevin", "jobTitle": "Developer", "url": "https://gematria.today/about.html", "worksFor": {"@type": "Organization", "name": "Lunar Web Studio LLC", "url": "https://lunarwebstudio.com/"}},
+        "publisher": { "@type": "Organization", "name": "Gematria.Today", "url": "https://gematria.today/" }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do you calculate gematria for a word?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Give each letter its place in the alphabet times six, so A is 6, B is 12 and Z is 156, then add the letters up. LIGHT is L 72 + I 54 + G 42 + H 48 + T 120 = 336. Spaces, digits and punctuation are skipped, so only the letters A to Z count."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I find words with the same gematria value?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Calculate the word, then select its total in the result to list the words in the site’s word list that share it. You can also type a number straight into the box: any multiple of six lists the words with that value."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why do numbers have to be multiples of six?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every letter in this cipher is worth a multiple of six, so every word’s total is one too. A number that is not a multiple of six cannot be the total of any word here, so there is nothing to look up."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is the calculator free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Calculating a word, a phrase or a number needs no account. A free account saves your searches and adds related words from Wordnik; supporters ($19 a year) also get GemaBot, Premium Research and the supporter forum."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is this the same as English Ordinal or Simple gematria?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No, but the two are tied together. English Ordinal, often called Simple gematria, counts A = 1 to Z = 26. This calculator multiplies each of those values by six, so every total here is exactly six times the English Ordinal total. English Ordinal vs English Gematria compares the two side by side."
+            }
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#mainContent">Skip to main content</a>
@@ -68,7 +133,7 @@
           <div class="row g-4 align-items-center">
             <div class="col-lg-8">
               <h1 class="display-5 fw-bold mb-3">English Gematria Calculator (Base-6)</h1>
-              <p class="lead mb-0">Get the gematria value of any word or phrase, or enter a number to find words that share it.</p>
+              <p class="lead mb-0">This calculator gives the English gematria value of any word or phrase. Each letter is worth its place in the alphabet times six, from A&nbsp;=&nbsp;6 to Z&nbsp;=&nbsp;156, and the letters are added up: <code>LIGHT</code> is 336. Enter a number that is a multiple of six instead to list the words that share that value.</p>
             </div>
             <div class="col-lg-4 d-none d-lg-block">
               <figure class="content-panel hero-media-panel hero-image-frame h-100 mb-0 overflow-hidden news-hero-figure">
@@ -111,7 +176,27 @@
   <button id="learningPathNudgeDismiss" type="button" class="btn-close" aria-label="Dismiss learning path invitation"></button>
 </div>
 <div id="member-save-shell" class="alert alert-secondary d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3 mt-4 mb-3 d-none"><div><strong>Member history</strong><div id="member-save-meta" class="small text-muted">Join free to save searches and see related words.</div></div><div class="d-flex flex-wrap gap-2"><a id="member-link" class="btn btn-outline-warning btn-sm" href="/member.html#registerForm">Join free</a></div></div>
-          <p class="small text-muted mt-4 mb-0 border-top pt-3">Uses the English Base-6 cipher (A=6, B=12 &hellip; Z=156). New to this? <a href="/how-to-use-gematria.html">How to use gematria</a> walks through a calculation and what the numbers mean. Background: <a href="/gematria-basics.html">basics</a> &middot; <a href="/why-english-gematria.html">why this cipher</a> &middot; <a href="/definitions.html">glossary</a>. Last updated <time datetime="2026-05-24">May 24, 2026</time>.</p>
+          <p class="small text-muted mt-4 mb-0 border-top pt-3">Uses the English Base-6 cipher (A=6, B=12 &hellip; Z=156). New to this? <a href="/how-to-use-gematria.html">How to use gematria</a> walks through a calculation and what the numbers mean. Background: <a href="/gematria-basics.html">basics</a> &middot; <a href="/why-english-gematria.html">why this cipher</a> &middot; <a href="/definitions.html">glossary</a>. Last updated <time datetime="2026-12-21">December 21, 2026</time>.</p>
+        </section>
+
+        <section id="faq" class="content-panel p-4 p-lg-5 mt-5" aria-labelledby="faq-heading">
+          <h2 id="faq-heading" class="h4 mb-3">Quick answers</h2>
+          <dl class="mb-0">
+            <dt class="h6 mt-3">How do you calculate gematria for a word?</dt>
+            <dd>Give each letter its place in the alphabet times six, so A is 6, B is 12 and Z is 156, then add the letters up. <code>LIGHT</code> is L&nbsp;72 + I&nbsp;54 + G&nbsp;42 + H&nbsp;48 + T&nbsp;120 = <strong>336</strong>. Spaces, digits and punctuation are skipped, so only the letters A to Z count.</dd>
+
+            <dt class="h6 mt-3">How do I find words with the same gematria value?</dt>
+            <dd>Calculate the word, then select its total in the result to list the words in the site&rsquo;s word list that share it. You can also type a number straight into the box: any multiple of six lists the words with that value.</dd>
+
+            <dt class="h6 mt-3">Why do numbers have to be multiples of six?</dt>
+            <dd>Every letter in this cipher is worth a multiple of six, so every word&rsquo;s total is one too. A number that is not a multiple of six cannot be the total of any word here, so there is nothing to look up.</dd>
+
+            <dt class="h6 mt-3">Is the calculator free?</dt>
+            <dd>Yes. Calculating a word, a phrase or a number needs no account. A <a href="/member.html">free account</a> saves your searches and adds related words from Wordnik; supporters ($19 a year) also get GemaBot, Premium Research and the supporter forum.</dd>
+
+            <dt class="h6 mt-3">Is this the same as English Ordinal or Simple gematria?</dt>
+            <dd>No, but the two are tied together. English Ordinal, often called Simple gematria, counts A&nbsp;=&nbsp;1 to Z&nbsp;=&nbsp;26. This calculator multiplies each of those values by six, so every total here is exactly six times the English Ordinal total. <a href="/english-ordinal-vs-english-gematria.html">English Ordinal vs English Gematria</a> compares the two side by side.</dd>
+          </dl>
         </section>
       </div>
       <script src="/page-scripts/learning-path-helpers.js"></script>

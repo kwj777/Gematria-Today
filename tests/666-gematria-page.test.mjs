@@ -557,7 +557,7 @@ test('the head copies the template and targets the page\'s queries', () => {
   assert.ok(SOURCE.includes('<meta name="robots" content="index,follow,max-image-preview:large" />'));
   assert.ok(SOURCE.includes('<link rel="canonical" href="https://gematria.today/666-gematria.html" />'));
   assert.ok(SOURCE.includes('<meta property="og:url" content="https://gematria.today/666-gematria.html" />'));
-  assert.ok(SOURCE.includes('<meta name="author" content="Gematria.Today Editorial Team" />'));
+  assert.ok(SOURCE.includes('<meta name="author" content="Kevin, Lunar Web Studio" />'));
   assert.ok(SOURCE.includes('<meta name="last-updated" content="2026-10-27" />'));
   const ogImage = TEMPLATE.match(/<meta property="og:image" content="([^"]+)"/)[1];
   assert.ok(SOURCE.includes(`<meta property="og:image" content="${ogImage}" />`));
@@ -570,7 +570,7 @@ test('the head copies the template and targets the page\'s queries', () => {
   assert.match(lead, /^666 is the number of the beast in Revelation 13:18, and the best-known number in gematria\./);
   assert.match(lead, /616/);
   assert.match(lead, /what equals 666/);
-  says('By the Gematria.Today Editorial Team · Updated October 27, 2026');
+  says('By Kevin, Lunar Web Studio · Updated October 27, 2026');
   assert.ok(SOURCE.includes('<time datetime="2026-10-27">October 27, 2026</time>'));
 });
 

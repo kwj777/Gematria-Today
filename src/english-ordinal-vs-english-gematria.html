@@ -1,0 +1,240 @@
+{%- set d = ordinalVsGematria -%}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="/early-bootstrap.js"></script>
+
+<!-- Google Analytics bootstrap moved to deferred module -->
+<script defer src="/site-bundle.js"></script>
+
+    <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=2" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#0f172a" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Gematria.Today" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
+    <title>English Ordinal vs English Gematria (Simple vs Sumerian) | Gematria.Today</title>
+    <meta name="description" content="English Ordinal (Simple gematria) counts A=1 to Z=26; English Gematria (Sumerian) counts A=6 to Z=156. Every total is six times the other, so matches never differ." />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="canonical" href="https://gematria.today/english-ordinal-vs-english-gematria.html" />
+    <meta name="author" content="Kevin, Lunar Web Studio" />
+    <meta name="last-updated" content="2026-12-21" />
+    <meta name="editorial-policy" content="https://gematria.today/disclaimer.html" />
+    <meta property="og:site_name" content="Gematria.Today" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="English Ordinal vs English Gematria: What Is the Difference?" />
+    <meta property="og:description" content="English Ordinal (Simple gematria) counts A=1 to Z=26; English Gematria (Sumerian) counts A=6 to Z=156. Every total is six times the other, so matches never differ." />
+    <meta property="og:url" content="https://gematria.today/english-ordinal-vs-english-gematria.html" />
+    <meta property="og:image" content="https://gematria.today/assets/og/calculator-hero-constellation.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Constellation artwork representing linked words and numbers." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="English Ordinal vs English Gematria: What Is the Difference?" />
+    <meta name="twitter:description" content="English Ordinal (Simple gematria) counts A=1 to Z=26; English Gematria (Sumerian) counts A=6 to Z=156. Every total is six times the other, so matches never differ." />
+    <meta name="twitter:image" content="https://gematria.today/assets/og/calculator-hero-constellation.png" />
+    <meta name="twitter:image:alt" content="Constellation artwork representing linked words and numbers." />
+    <link rel="stylesheet" href="/assets/vendor/bootstrap/css/bootstrap.min.css" />
+    <link rel="preload" as="style" href="/api/public-theme-css" data-promote-stylesheet />
+    <noscript><link rel="stylesheet" href="/api/public-theme-css" /></noscript>
+    <link rel="stylesheet" href="/theme.css" />
+    <link rel="preload" as="style" href="/theme-deferred.css" data-promote-stylesheet />
+    <noscript><link rel="stylesheet" href="/theme-deferred.css" /></noscript>
+    <script src="/pwa-register.js" defer></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://gematria.today/"},
+          {"@type": "ListItem", "position": 2, "name": "Gematria Cipher Chart", "item": "https://gematria.today/gematria-cipher-chart.html"},
+          {"@type": "ListItem", "position": 3, "name": "English Ordinal vs English Gematria", "item": "https://gematria.today/english-ordinal-vs-english-gematria.html"}
+        ]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "English Ordinal vs English Gematria: what is the difference?",
+        "description": "English Ordinal (Simple gematria) counts A=1 to Z=26; English Gematria (Sumerian) counts A=6 to Z=156. Every total is six times the other, so matches never differ.",
+        "author": {"@type": "Person", "@id": "https://gematria.today/about.html#kevin", "name": "Kevin", "jobTitle": "Developer", "url": "https://gematria.today/about.html", "worksFor": {"@type": "Organization", "name": "Lunar Web Studio LLC", "url": "https://lunarwebstudio.com/"}},
+        "publisher": {"@type": "Organization", "name": "Gematria.Today", "url": "https://gematria.today/"},
+        "datePublished": "2026-12-21",
+        "dateModified": "2026-12-21",
+        "mainEntityOfPage": "https://gematria.today/english-ordinal-vs-english-gematria.html",
+        "image": "https://gematria.today/assets/og/calculator-hero-constellation.png",
+        "inLanguage": "en",
+        "about": ["English Ordinal", "Simple gematria", "English Gematria", "Sumerian cipher", "gematria ciphers"]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is Simple gematria the same as English Ordinal?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Both names mean the same table, A = 1, B = 2 and so on to Z = 26. The site’s glossary files it as English Ordinal (Simple English Gematria)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is English Gematria the same as Sumerian?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "On this site, yes. The A = 6 to Z = 156 table is called English Gematria (Base-6) on the main calculator and Sumerian on the multi-cipher calculator. Other calculator sites label their ciphers differently, so check the letter values rather than the name."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I convert between English Ordinal and English Gematria?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Multiply an English Ordinal total by six to get the English Gematria total, or divide an English Gematria total by six to get the English Ordinal one. GEMATRIA is {{ d.example.ordinal }} in English Ordinal and {{ d.example.gematria }} in English Gematria."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does multiplying by six add any meaning?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not arithmetically. Multiplying every letter by the same number makes every total bigger but leaves the same words matching, so the larger cipher carries no information the smaller one lacks. What changes is the number you quote and its digital root."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which one does Gematria.Today use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "English Gematria (A = 6 to Z = 156) in the calculator and name calculator. The multi-cipher calculator shows both, beside five other English ciphers."
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#mainContent">Skip to main content</a>
+{% nav %}
+
+    <main id="mainContent" class="py-5">
+      <div class="container">
+        <nav aria-label="Breadcrumb" class="mb-3">
+          <ol class="breadcrumb small mb-0">
+            <li class="breadcrumb-item"><a href="/index.html">Home</a></li>
+            <li class="breadcrumb-item"><a href="/gematria-cipher-chart.html">Gematria Cipher Chart</a></li>
+            <li class="breadcrumb-item active" aria-current="page">English Ordinal vs English Gematria</li>
+          </ol>
+        </nav>
+
+        <section class="hero-panel hero-panel--compact p-4 p-lg-5 mb-4">
+          <p class="section-kicker mb-3">Cipher comparison</p>
+          <h1 class="display-5 fw-bold mb-3">English Ordinal vs English Gematria: what is the difference?</h1>
+          <address class="small text-muted mb-3 fst-normal">By <a href="/about.html">Kevin, Lunar Web Studio</a> &middot; Updated <time datetime="2026-12-21">December 21, 2026</time> &middot; ~4 min read</address>
+          <p class="lead mb-0">English Ordinal, also called Simple gematria, counts A&nbsp;=&nbsp;{{ d.first.ordinal }} to Z&nbsp;=&nbsp;{{ d.last.ordinal }}. English Gematria, also called Sumerian, counts A&nbsp;=&nbsp;{{ d.first.gematria }} to Z&nbsp;=&nbsp;{{ d.last.gematria }}: each letter&rsquo;s ordinal value times six. So every English Gematria total is exactly six times the English Ordinal total, and two words that match in one cipher always match in the other.</p>
+        </section>
+
+        <section id="english-ordinal" class="content-panel p-4 mb-4">
+          <h2 class="h4 mb-3">What is English Ordinal (Simple gematria)?</h2>
+          <p>English Ordinal gives each letter its place in the alphabet: A&nbsp;=&nbsp;1, B&nbsp;=&nbsp;2, C&nbsp;=&nbsp;3 and so on to Z&nbsp;=&nbsp;26. Many calculators call it Simple gematria. It is the baseline most other English ciphers are built from, which is why the <a href="/blog/english-gematria-cipher-atlas-simple-ordinal">Cipher Atlas</a> starts with it.</p>
+          <p class="mb-0">In English Ordinal, GEMATRIA is {{ d.exampleSum | safe }} = <strong>{{ d.example.ordinal }}</strong>.</p>
+        </section>
+
+        <section id="english-gematria" class="content-panel p-4 mb-4">
+          <h2 class="h4 mb-3">What is English Gematria (Sumerian)?</h2>
+          <p>English Gematria takes each English Ordinal value and multiplies it by six: A&nbsp;=&nbsp;6, B&nbsp;=&nbsp;12, C&nbsp;=&nbsp;18 and so on to Z&nbsp;=&nbsp;156. The <a href="/multi-cipher-calculator.html">multi-cipher calculator</a> lists it as Sumerian, and it is the cipher this site&rsquo;s <a href="/calculator.html">main calculator</a> uses. The <a href="/blog/english-gematria-cipher-atlas-english-sumerian">Cipher Atlas post on English Sumerian</a> covers where the name comes from.</p>
+          <p class="mb-0">In English Gematria, GEMATRIA is {{ d.exampleSumGematria | safe }} = <strong>{{ d.example.gematria }}</strong>, six times {{ d.example.ordinal }}.</p>
+        </section>
+
+        <section id="side-by-side" class="content-panel p-4 mb-4">
+          <h2 class="h4 mb-3">How do the two compare letter by letter?</h2>
+          <p>Every letter&rsquo;s English Gematria value is its English Ordinal value times six. The <a href="/gematria-cipher-chart.html">gematria cipher chart</a> adds five more English ciphers.</p>
+          <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0">
+              <caption class="small text-muted">English Ordinal and English Gematria values, A to Z</caption>
+              <thead>
+                <tr><th scope="col">Letter</th><th scope="col">English Ordinal</th><th scope="col">English Gematria</th></tr>
+              </thead>
+              <tbody>
+{%- for row in d.letters %}
+                <tr><th scope="row">{{ row.letter }}</th><td>{{ row.ordinal }}</td><td>{{ row.gematria }}</td></tr>
+{%- endfor %}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="matches" class="content-panel p-4 mb-4">
+          <h2 class="h4 mb-3">Do they ever disagree about a match?</h2>
+          <p>No. If two words have the same English Ordinal total, multiplying both totals by six keeps them equal, and dividing by six works the other way. {{ d.pair[0].word }} and {{ d.pair[1].word }} are both {{ d.pair[0].ordinal }} in English Ordinal and both {{ d.pair[0].gematria }} in English Gematria, as GEMATRIA is.</p>
+          <p class="mb-0">So a match found in both ciphers is one match, not two. Counting it twice makes a pattern look stronger than it is, which is the trap <a href="/how-to-use-gematria.html">how to use gematria</a> warns about.</p>
+        </section>
+
+        <section id="digital-roots" class="content-panel p-4 mb-4">
+          <h2 class="h4 mb-3">What does change between them?</h2>
+          <p>The size of the numbers, and their digital roots. GEMATRIA&rsquo;s digital root is {{ d.example.ordinalRoot }} in English Ordinal ({{ d.example.ordinal }}) but {{ d.example.gematriaRoot }} in English Gematria ({{ d.example.gematria }}).</p>
+          <p class="mb-0">Every English Gematria total is a multiple of six, so its digital root can only be 3, 6 or 9. English Ordinal totals can have any root from 1 to 9. If you compare digital roots, say which cipher they came from: a shared root of 3, 6 or 9 in English Gematria is far more common than it looks.</p>
+        </section>
+
+        <section id="which-to-use" class="content-panel p-4 mb-4">
+          <h2 class="h4 mb-3">Which one should you use?</h2>
+          <p class="mb-0">Either, as long as you pick it before you start and name it whenever you quote a value. Because the two always agree about which words match, the choice only affects the numbers you write down. Use English Gematria if you want your totals to line up with this site&rsquo;s calculators, and English Ordinal if you are comparing with sources that use A&nbsp;=&nbsp;1 to Z&nbsp;=&nbsp;26.</p>
+        </section>
+
+        <section id="faq" class="content-panel p-4 mb-4" aria-labelledby="faq-heading">
+          <h2 id="faq-heading" class="h4 mb-3">Quick answers</h2>
+          <dl class="mb-0">
+            <dt class="h6 mt-3">Is Simple gematria the same as English Ordinal?</dt>
+            <dd>Yes. Both names mean the same table, A&nbsp;=&nbsp;1, B&nbsp;=&nbsp;2 and so on to Z&nbsp;=&nbsp;26. The site&rsquo;s <a href="/definitions.html#defn-english-ordinal-simple-english-gematria">glossary</a> files it as English Ordinal (Simple English Gematria).</dd>
+
+            <dt class="h6 mt-3">Is English Gematria the same as Sumerian?</dt>
+            <dd>On this site, yes. The A&nbsp;=&nbsp;6 to Z&nbsp;=&nbsp;156 table is called English Gematria (Base-6) on the main calculator and Sumerian on the multi-cipher calculator. Other calculator sites label their ciphers differently, so check the letter values rather than the name.</dd>
+
+            <dt class="h6 mt-3">How do I convert between English Ordinal and English Gematria?</dt>
+            <dd>Multiply an English Ordinal total by six to get the English Gematria total, or divide an English Gematria total by six to get the English Ordinal one. GEMATRIA is {{ d.example.ordinal }} in English Ordinal and {{ d.example.gematria }} in English Gematria.</dd>
+
+            <dt class="h6 mt-3">Does multiplying by six add any meaning?</dt>
+            <dd>Not arithmetically. Multiplying every letter by the same number makes every total bigger but leaves the same words matching, so the larger cipher carries no information the smaller one lacks. What changes is the number you quote and its digital root.</dd>
+
+            <dt class="h6 mt-3">Which one does Gematria.Today use?</dt>
+            <dd>English Gematria (A&nbsp;=&nbsp;6 to Z&nbsp;=&nbsp;156) in the <a href="/calculator.html">calculator</a> and <a href="/name-calculator.html">name calculator</a>. The <a href="/multi-cipher-calculator.html">multi-cipher calculator</a> shows both, beside five other English ciphers.</dd>
+          </dl>
+        </section>
+
+        <section class="content-panel p-4">
+          <h2 class="h4 mb-3">Where to go next</h2>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <a class="news-inline-link d-block fw-semibold" href="/multi-cipher-calculator.html">Multi-cipher calculator</a>
+              <p class="small text-muted mb-0">Work out a word in English Ordinal, English Gematria and five more ciphers at once.</p>
+            </div>
+            <div class="col-md-6">
+              <a class="news-inline-link d-block fw-semibold" href="/gematria-cipher-chart.html">Gematria cipher chart</a>
+              <p class="small text-muted mb-0">Every letter A to Z in all seven English ciphers.</p>
+            </div>
+            <div class="col-md-6">
+              <a class="news-inline-link d-block fw-semibold" href="/what-is-gematria.html">What is gematria?</a>
+              <p class="small text-muted mb-0">Where the practice comes from and what a match can and cannot show.</p>
+            </div>
+            <div class="col-md-6">
+              <a class="news-inline-link d-block fw-semibold" href="/calculator.html">Open the calculator</a>
+              <p class="small text-muted mb-0">Calculate any word or phrase in English Gematria.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+{% footer %}
+    <script src="/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

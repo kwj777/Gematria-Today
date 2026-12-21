@@ -98,6 +98,8 @@ const FOOTER_SECTION_BY_FILE = {
   'hebrew-gematria-chart.html': 'learn',
   '666-gematria.html': 'learn',
   'why-english-gematria.html': 'learn',
+  'english-ordinal-vs-english-gematria.html': 'learn',
+  'about.html': 'home',
   'accessibility.html': 'legal',
   'contact.html': 'legal',
   'disclaimer.html': 'legal',

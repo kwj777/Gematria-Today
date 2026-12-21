@@ -52,6 +52,71 @@
         ]
       }
     </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Multi-Cipher Gematria Calculator",
+        "url": "https://gematria.today/multi-cipher-calculator.html",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "description": "Calculate a word or phrase in seven English gematria ciphers side by side: English Ordinal, Reverse Ordinal, Full Reduction, Reverse Full Reduction, Sumerian, Reverse Sumerian and Jewish / Latin.",
+        "isAccessibleForFree": true,
+        "dateModified": "2026-12-21",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "author": {"@type": "Person", "@id": "https://gematria.today/about.html#kevin", "name": "Kevin", "jobTitle": "Developer", "url": "https://gematria.today/about.html", "worksFor": {"@type": "Organization", "name": "Lunar Web Studio LLC", "url": "https://lunarwebstudio.com/"}},
+        "publisher": { "@type": "Organization", "name": "Gematria.Today", "url": "https://gematria.today/" }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the difference between English Ordinal and Simple gematria?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "There is none: they are two names for the same table, A = 1, B = 2 and so on to Z = 26. The cipher often confused with it is English Gematria, also called Sumerian, which is the same table multiplied by six. English Ordinal vs English Gematria compares the two."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which cipher should I use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "None is objectively correct. Pick one before you start, name it whenever you quote a value, and do not switch ciphers to chase a match."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why do some ciphers always agree?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Because some are built from others. Sumerian is English Ordinal times six and Reverse Sumerian is Reverse Ordinal times six, so a match in one is always a match in its partner. Counting both as separate evidence counts the same match twice."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which cipher does the rest of Gematria.Today use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sumerian, A = 6 to Z = 156, which the site’s other calculators call English Gematria (Base-6). The calculator and the name calculator use only that cipher; this page is the one that shows all seven."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where can I see every letter’s value?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The gematria cipher chart lists A to Z in all seven ciphers, generated from the same code as this calculator."
+            }
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#mainContent">Skip to main content</a>
@@ -68,7 +133,7 @@
           <div class="row g-4 align-items-center">
             <div class="col-lg-8">
               <h1 class="display-5 fw-bold mb-3">Multi-Cipher Gematria Calculator</h1>
-              <p class="lead mb-0">Compare a word or phrase across seven English gematria ciphers side by side, or pick just one.</p>
+              <p class="lead mb-0">This calculator adds up a word or phrase in seven English gematria ciphers at once: English Ordinal (A&nbsp;=&nbsp;1 to Z&nbsp;=&nbsp;26), Reverse Ordinal, Full Reduction, Reverse Full Reduction, Sumerian (A&nbsp;=&nbsp;6 to Z&nbsp;=&nbsp;156), Reverse Sumerian and Jewish / Latin. Each cipher gives a different total, so compare words within one cipher, never across two.</p>
             </div>
             <div class="col-lg-4 d-none d-lg-block">
               <figure class="content-panel hero-media-panel hero-image-frame h-100 mb-0 overflow-hidden news-hero-figure">
@@ -144,7 +209,27 @@
             <li><a href="/blog/english-gematria-cipher-atlas-english-sumerian"><strong>Reverse Sumerian</strong></a> — reverse ordinal × 6. (Shares a post with English Sumerian.)</li>
             <li><a href="/blog/english-gematria-cipher-atlas-jewish-latin"><strong>Jewish / Latin</strong></a> — A–I = 1..9, J–R = 10..90, S–Z = 100..800.</li>
           </ul>
-          <p class="small text-muted mt-3 mb-0 border-top pt-3">Methodology: <a href="/gematria-basics.html">basics</a> &middot; <a href="/why-english-gematria.html">why this cipher</a> &middot; <a href="/definitions.html">glossary</a>. Last updated <time datetime="2026-05-24">May 24, 2026</time>.</p>
+          <p class="small text-muted mt-3 mb-0 border-top pt-3">Methodology: <a href="/gematria-basics.html">basics</a> &middot; <a href="/why-english-gematria.html">why this cipher</a> &middot; <a href="/definitions.html">glossary</a>. Last updated <time datetime="2026-12-21">December 21, 2026</time>.</p>
+        </section>
+
+        <section id="faq" class="content-panel p-4 p-lg-5 mt-4" aria-labelledby="faq-heading">
+          <h2 id="faq-heading" class="h4 mb-3">Quick answers</h2>
+          <dl class="mb-0">
+            <dt class="h6 mt-3">What is the difference between English Ordinal and Simple gematria?</dt>
+            <dd>There is none: they are two names for the same table, A&nbsp;=&nbsp;1, B&nbsp;=&nbsp;2 and so on to Z&nbsp;=&nbsp;26. The cipher often confused with it is English Gematria, also called Sumerian, which is the same table multiplied by six. <a href="/english-ordinal-vs-english-gematria.html">English Ordinal vs English Gematria</a> compares the two.</dd>
+
+            <dt class="h6 mt-3">Which cipher should I use?</dt>
+            <dd>None is objectively correct. Pick one before you start, name it whenever you quote a value, and do not switch ciphers to chase a match.</dd>
+
+            <dt class="h6 mt-3">Why do some ciphers always agree?</dt>
+            <dd>Because some are built from others. Sumerian is English Ordinal times six and Reverse Sumerian is Reverse Ordinal times six, so a match in one is always a match in its partner. Counting both as separate evidence counts the same match twice.</dd>
+
+            <dt class="h6 mt-3">Which cipher does the rest of Gematria.Today use?</dt>
+            <dd>Sumerian, A&nbsp;=&nbsp;6 to Z&nbsp;=&nbsp;156, which the site&rsquo;s other calculators call English Gematria (Base-6). The <a href="/calculator.html">calculator</a> and the <a href="/name-calculator.html">name calculator</a> use only that cipher; this page is the one that shows all seven.</dd>
+
+            <dt class="h6 mt-3">Where can I see every letter&rsquo;s value?</dt>
+            <dd>The <a href="/gematria-cipher-chart.html">gematria cipher chart</a> lists A to Z in all seven ciphers, generated from the same code as this calculator.</dd>
+          </dl>
         </section>
       </div>
       <script type="module" src="/page-scripts/multi-cipher-calculator-1.js"></script>

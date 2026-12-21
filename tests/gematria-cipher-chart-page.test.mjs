@@ -467,14 +467,14 @@ test('the head is the template\'s, with this page\'s own SEO fields', () => {
   assert.match(HTML, /<meta property="og:url" content="https:\/\/gematria\.today\/gematria-cipher-chart\.html" \/>/);
   assert.match(HTML, /<meta name="robots" content="index,follow,max-image-preview:large" \/>/);
   assert.match(HTML, /<meta name="last-updated" content="2026-10-27" \/>/);
-  assert.match(HTML, /<meta name="author" content="Gematria.Today Editorial Team" \/>/);
+  assert.match(HTML, /<meta name="author" content="Kevin, Lunar Web Studio" \/>/);
 
   // The primary query leads the h1 and the first paragraph.
   const h1 = visibleText(MAIN.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1]);
   assert.equal(h1, `Gematria cipher chart: ${WORDS[CIPHERS.length]} English ciphers, A to Z`);
   const lead = visibleText(MAIN.match(/<p class="lead mb-0">([\s\S]*?)<\/p>/)[1]);
   assert.match(lead, /^This gematria cipher chart /);
-  assert.match(MAIN, /By the <a href="\/disclaimer.html">Gematria.Today Editorial Team<\/a> &middot; Updated <time datetime="2026-10-27">October 27, 2026<\/time>/);
+  assert.match(MAIN, /By <a href="\/about.html">Kevin, Lunar Web Studio<\/a> &middot; Updated <time datetime="2026-10-27">October 27, 2026<\/time>/);
 });
 
 test('the structured data parses, and the FAQ schema repeats the visible answers', () => {

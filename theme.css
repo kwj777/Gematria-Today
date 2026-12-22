@@ -1940,8 +1940,8 @@ button[aria-disabled="true"]:not(:disabled):focus-visible {
   align-items: center;
   padding: 0.35rem 0.7rem;
   border-radius: 999px;
-  background: rgba(var(--bs-primary-rgb), 0.08);
-  color: var(--bs-primary);
+  background: rgba(var(--bs-link-color-rgb), 0.1);
+  color: var(--bs-link-color);
   font-weight: 600;
   margin: 0.25rem 0.35rem 0.25rem 0;
 }
@@ -1979,10 +1979,13 @@ footer.site-footer a:focus-visible {
 }
 
 footer.site-footer .site-legal-link-button,
-footer.site-footer .site-version__button {
+footer.site-footer .site-version__button,
+:root[data-bs-theme="dark"] footer.site-footer .site-legal-link-button {
   color: #ece6dc;
 }
 
+footer.site-footer .site-legal-link-button:hover,
+footer.site-footer .site-legal-link-button:focus-visible,
 footer.site-footer .site-version__button:hover,
 footer.site-footer .site-version__button:focus-visible {
   color: #fbbf24;
@@ -3384,14 +3387,14 @@ body.page-render-pending footer {
   border: 0;
   background: none;
   font: inherit;
-  color: var(--bs-primary);
+  color: var(--bs-link-color);
   text-decoration: none;
   cursor: pointer;
 }
 
 .site-legal-link-button:hover,
 .site-legal-link-button:focus-visible {
-  color: #21496f;
+  color: var(--bs-link-hover-color);
   text-decoration: underline;
 }
 
@@ -5497,7 +5500,7 @@ nav.legal-copy ol > li + li,
 :root[data-bs-theme="dark"] .site-legal-link-button,
 :root[data-bs-theme="dark"] .legal-related-strip a,
 :root[data-bs-theme="dark"] .news-inline-link {
-  color: #93c5fd;
+  color: #9fc1ea;
 }
 
 /* Bootstrap's outline buttons keep their light-mode colour inside tinted

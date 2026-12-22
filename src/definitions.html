@@ -201,10 +201,10 @@
       }
       .glossary-toc a:hover,
       .glossary-toc a.is-active {
-        background: rgba(13, 110, 253, 0.08);
-        color: #0d6efd;
+        background: rgba(42, 83, 132, 0.08);
+        color: #2a5384;
       }
-      .glossary-toc a.is-active::before { color: #0d6efd; }
+      .glossary-toc a.is-active::before { color: #2a5384; }
 
       /* Controls: search + A–Z */
       .glossary-controls {
@@ -240,8 +240,8 @@
       }
       .glossary-search input:focus {
         outline: none;
-        border-color: #0d6efd;
-        box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.18);
+        border-color: #2a5384;
+        box-shadow: 0 0 0 3px rgba(42, 83, 132, 0.18);
       }
       .glossary-search__clear {
         position: absolute;
@@ -287,9 +287,23 @@
         font-weight: 600;
         font-variant-numeric: tabular-nums;
       }
+      /* Phones: one scrollable row of letters instead of three wrapped rows,
+         so the sticky filter bar stops covering a third of the screen. */
+      @media (max-width: 575.98px) {
+        .glossary-az {
+          flex-wrap: nowrap;
+          overflow-x: auto;
+          scrollbar-width: none;
+          -webkit-overflow-scrolling: touch;
+          padding-bottom: 0.15rem;
+        }
+        .glossary-az::-webkit-scrollbar { display: none; }
+        .glossary-az a,
+        .glossary-az span { flex: 0 0 auto; }
+      }
       .glossary-az a:hover,
       .glossary-az a:focus-visible {
-        background: #0d6efd;
+        background: #1d3358;
         color: #fff;
         outline: none;
       }
@@ -349,8 +363,8 @@
       .defn-card:hover { border-color: #cbd5e1; }
       .defn-card.is-flash,
       .defn-card:target {
-        border-color: #0d6efd;
-        box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.14);
+        border-color: #2a5384;
+        box-shadow: 0 0 0 4px rgba(42, 83, 132, 0.14);
       }
       .defn-card[hidden] { display: none !important; }
       .defn-card dt { flex: 0 1 auto; order: 0; }
@@ -397,8 +411,8 @@
       .defn-anchor:focus-visible { opacity: 1; }
       .defn-anchor:hover,
       .defn-anchor:focus-visible {
-        color: #0d6efd;
-        background: rgba(13, 110, 253, 0.08);
+        color: #2a5384;
+        background: rgba(42, 83, 132, 0.08);
         outline: none;
       }
       .defn-anchor.is-copied { color: #16a34a; opacity: 1; }

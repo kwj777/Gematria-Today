@@ -164,6 +164,12 @@
 }
 
 :root[data-bs-theme="dark"] {
+  /* Soft ink blue, the dark-mode partner of the light theme's #2a5384 and
+     the same tone as the dark outline buttons. 9.0:1 on the page. */
+  --bs-link-color: #9fc1ea;
+  --bs-link-color-rgb: 159, 193, 234;
+  --bs-link-hover-color: #cfe0f5;
+  --bs-link-hover-color-rgb: 207, 224, 245;
   --color-text-muted: #aab4c3; /* 8.00:1 on --color-surface-dark */
   --section-kicker-color: #fbbf24;
 }
@@ -944,14 +950,7 @@ button[aria-disabled="true"]:not(:disabled):focus-visible {
 }
 
 .share-action-button {
-  box-shadow: 0 0.35rem 0.9rem rgba(255, 124, 53, 0.28);
-  border-width: 2px;
-}
-
-.share-action-button:hover,
-.share-action-button:focus-visible {
-  transform: translateY(-1px);
-  box-shadow: 0 0.55rem 1.1rem rgba(255, 124, 53, 0.35);
+  border-width: 1px;
 }
 
 
@@ -2036,6 +2035,16 @@ footer.site-footer .site-version__button:focus-visible {
   border-color: var(--color-border-dark, rgba(255,255,255,.08));
 }
 .gematria-result .gematria-prompt { margin-bottom: .5rem; }
+.gematria-result .gematria-total,
+#results-shell .result-card .gematria-total { font-family: var(--brand-heading-font); font-variation-settings: "opsz" 96; color: #1d3358; }
+:root[data-bs-theme="dark"] .gematria-result .gematria-total,
+:root[data-bs-theme="dark"] #results-shell .result-card .gematria-total { color: #f8fafc; }
+.gematria-result .gematria-total .inline-button,
+#results-shell .result-card .gematria-total .inline-button { color: inherit; text-decoration-thickness: 2px; text-decoration-color: rgba(var(--brand-amber-rgb), 0.6); text-underline-offset: 0.12em; }
+#results-shell .result-card .gematria-total { font-size: 2.4rem; font-weight: 700; line-height: 1.05; margin: .25rem 0 .5rem; }
+#results-shell .result-card .gematria-total .inline-button { font-size: inherit; font-weight: inherit; padding: 0; }
+#results-shell .result-card .gematria-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .5rem; margin-bottom: .35rem; }
+#results-shell .result-card .name-result-letters { margin-bottom: .75rem; }
 .gematria-result .gematria-total { font-size: 3rem; font-weight: 800; line-height: 1.05; margin-bottom: .65rem; letter-spacing: -.01em; }
 .gematria-result .gematria-total .inline-button { font-size: inherit; font-weight: inherit; padding: 0; }
 .gematria-result .gematria-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .6rem; margin-bottom: .35rem; }
@@ -2047,15 +2056,15 @@ footer.site-footer .site-version__button:focus-visible {
   border-radius: 999px;
   font-size: .8rem;
   font-weight: 600;
-  background: rgba(var(--bs-primary-rgb), .1);
-  color: var(--bs-primary);
+  background: rgba(var(--bs-link-color-rgb), .1);
+  color: var(--bs-link-color);
   text-decoration: none;
   vertical-align: middle;
   margin-left: .25rem;
 }
 .definition-pill:hover,
 .definition-pill:focus-visible {
-  background: rgba(var(--bs-primary-rgb), .18);
+  background: rgba(var(--bs-link-color-rgb), .18);
   text-decoration: none;
 }
 
@@ -2063,8 +2072,9 @@ footer.site-footer .site-version__button:focus-visible {
   margin: .5rem 0 .25rem;
   padding: .65rem .85rem;
   border-radius: 8px;
-  background: rgba(255,255,255,.55);
+  background: rgba(255,255,255,.7);
 }
+:root[data-bs-theme="dark"] .related-words-teaser-preview { background: rgba(0,0,0,.2); }
 .related-words-teaser-group { display: block; font-size: .95rem; }
 .related-words-teaser-group + .related-words-teaser-group { margin-top: .15rem; }
 .related-words-teaser-heading { font-weight: 600; }

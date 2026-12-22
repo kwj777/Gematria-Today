@@ -421,7 +421,7 @@ View results: ${shareUrl}`.trim(),
       function renderRelatedWordsMembershipCallout(term = '') {
         relatedWordsResult.innerHTML = '';
         const callout = document.createElement('div');
-        callout.className = 'alert alert-info mt-2 related-words-teaser';
+        callout.className = 'join-panel mt-3 related-words-teaser';
 
         const title = document.createElement('strong');
         title.textContent = term
@@ -1524,12 +1524,12 @@ View results: ${shareUrl}`.trim(),
 
         if (payload.hasMore && memberSession?.authenticated && memberSession?.member?.membershipLevel === 'free') {
           const upgradeCallout = document.createElement('div');
-          upgradeCallout.className = 'alert alert-info mt-3 related-words-upgrade-callout';
+          upgradeCallout.className = 'join-panel mt-3 related-words-upgrade-callout';
           const upgradeMessage = document.createElement('p');
           upgradeMessage.className = 'mb-2';
           upgradeMessage.textContent = `Showing the first ${payload.limit} related words. More are available — supporters see up to ${AUTHENTICATED_RELATED_WORD_LIMIT} per lookup.`;
           const upgradeLink = document.createElement('a');
-          upgradeLink.className = 'btn btn-sm btn-primary';
+          upgradeLink.className = 'btn btn-sm btn-warning';
           upgradeLink.href = '/member.html#membershipUpgradeSection';
           upgradeLink.textContent = 'Become a supporter';
           upgradeCallout.append(upgradeMessage, upgradeLink);

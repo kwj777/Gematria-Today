@@ -41,6 +41,7 @@ const ACTIVE_LINK_BY_FILE = {
   'name-calculator.html': '/name-calculator.html',
   'ai-agent.html': '/ai-agent.html',
   'member.html': '/member.html',
+  'forum.html': '/forum.html',
 };
 
 function applyActiveState(nav, activeHref) {

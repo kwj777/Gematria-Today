@@ -431,7 +431,7 @@ const form = document.querySelector('#name-form');
 
       function createRelatedWordsMembershipNotice(name) {
         const notice = document.createElement('div');
-        notice.className = 'alert alert-info mt-2 mb-0';
+        notice.className = 'join-panel mt-2 mb-0';
 
         const title = document.createElement('strong');
         title.textContent = 'Related word search is a member feature.';
@@ -836,8 +836,13 @@ View results: ${shareUrl}`.trim(),
         // and reading it first threw, so the error card never rendered and
         // the whole batch failed with it.
         const isBaseRoot = result.gematria.isBaseRoot === true;
-        const meta = document.createElement('div');
-        meta.className = 'meta';
+        // Same three-tier layout as the word calculator's result: the total
+        // large, then one muted meta line, then the per-letter values.
+        const totalLine = document.createElement('div');
+        totalLine.className = 'gematria-total';
+        totalLine.append(createGematriaButton(result.gematria.gematria.total));
+        article.appendChild(totalLine);
+
         const shouldHighlightBaseRoot = highlightBaseRootMatch || isBaseRoot;
         const baseRootSummary = document.createElement('span');
         baseRootSummary.className = shouldHighlightBaseRoot ? 'meta-highlight' : '';
@@ -846,20 +851,21 @@ View results: ${shareUrl}`.trim(),
           createTextNode(` ${isBaseRoot ? 'Yes' : 'No'}`)
         );
 
+        const searchCount = Number(result.gematria.searchCount) || 0;
+        const meta = document.createElement('div');
+        meta.className = 'meta gematria-meta small text-muted';
         meta.append(
-          createTextNode('Original word: '),
-          createTextNode(result.related?.query || name),
-          createTextNode(' | Gematria: '),
-          createGematriaButton(result.gematria.gematria.total),
-          createTextNode(' | '),
-          createDigitalRootNode(result.gematria.gematria.digitalRoot, 'Digital Root: '),
-          createTextNode(' | '),
+          createDigitalRootNode(result.gematria.gematria.digitalRoot, 'Digital Root '),
+          createTextNode(' · '),
           baseRootSummary,
-          createTextNode(` | Searches: ${result.gematria.searchCount}`),
-          document.createElement('br'),
-          createPerLetterValuesNode(name)
+          createTextNode(` · ${searchCount === 1 ? 'Searched 1 time' : `Searched ${searchCount} times`}`)
         );
         article.appendChild(meta);
+
+        const perLetter = document.createElement('div');
+        perLetter.className = 'name-result-letters small text-muted';
+        perLetter.append(createPerLetterValuesNode(name));
+        article.appendChild(perLetter);
 
         const relationships = dedupeRelatedWords(name, Array.isArray(result.related?.data) ? result.related.data : []);
         const relatedSection = document.createElement('section');

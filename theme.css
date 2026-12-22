@@ -153,14 +153,23 @@
    has the same luminance. Same hues, one step darker. Scoped to light so
    Bootstrap's own [data-bs-theme=dark] values still apply in dark mode. */
 :root:not([data-bs-theme="dark"]) {
-  --bs-link-color: #0a58ca; /* 5.61:1 cream, 4.82:1 on .alert-danger */
-  --bs-link-color-rgb: 10, 88, 202;
-  --bs-link-hover-color: #084298;
-  --bs-link-hover-color-rgb: 8, 66, 152;
+  /* Ink blue, a lighter step of the hero navy, so links read as part of the
+     navy/amber brand instead of stock Bootstrap blue. 6.85:1 on the cream
+     page, 7.87:1 on white, 5.89:1 on .alert-danger. */
+  --bs-link-color: #2a5384;
+  --bs-link-color-rgb: 42, 83, 132;
+  --bs-link-hover-color: #1d3358;
+  --bs-link-hover-color-rgb: 29, 51, 88;
   --bs-code-color: #ab296a; /* 5.61:1 cream, 5.82:1 on .alert-warning */
 }
 
 :root[data-bs-theme="dark"] {
+  /* Soft ink blue, the dark-mode partner of the light theme's #2a5384 and
+     the same tone as the dark outline buttons. 9.0:1 on the page. */
+  --bs-link-color: #9fc1ea;
+  --bs-link-color-rgb: 159, 193, 234;
+  --bs-link-hover-color: #cfe0f5;
+  --bs-link-hover-color-rgb: 207, 224, 245;
   --color-text-muted: #aab4c3; /* 8.00:1 on --color-surface-dark */
   --section-kicker-color: #fbbf24;
 }
@@ -175,6 +184,17 @@
   --bs-link-color-rgb: 147, 197, 253;
   --bs-link-hover-color: #bfdbfe;
   --bs-link-hover-color-rgb: 191, 219, 254;
+}
+
+/* Editorial link underline: thin, offset and tinted, solid on hover. :where()
+   keeps specificity at zero so any component rule still wins. */
+:where(a:not(.btn):not(.nav-link):not(.dropdown-item):not(.navbar-brand)) {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: rgba(var(--bs-link-color-rgb), 0.4);
+}
+:where(a:not(.btn):not(.nav-link):not(.dropdown-item):not(.navbar-brand)):hover {
+  text-decoration-color: currentColor;
 }
 
 h1, h2, h3, .display-1, .display-2, .display-3, .display-4, .display-5, .display-6, .navbar-brand {
@@ -394,9 +414,9 @@ main > .container > nav[aria-label="Breadcrumb"] .breadcrumb-item.active {
   font-weight: 600;
 }
 main > .container > nav[aria-label="Breadcrumb"] .breadcrumb-item a {
-  color: var(--bs-primary, #0d6efd);
+  color: var(--bs-link-color, #2a5384);
   text-decoration: underline;
-  text-decoration-color: rgba(13, 110, 253, 0.35);
+  text-decoration-color: rgba(var(--bs-link-color-rgb), 0.35);
   text-underline-offset: 0.15em;
 }
 main > .container > nav[aria-label="Breadcrumb"] .breadcrumb-item a:hover,
@@ -412,8 +432,8 @@ main > .container > nav[aria-label="Breadcrumb"] .breadcrumb-item a:focus-visibl
   color: #f1f5f9;
 }
 :root[data-bs-theme="dark"] main > .container > nav[aria-label="Breadcrumb"] .breadcrumb-item a {
-  color: #8ab4ff;
-  text-decoration-color: rgba(138, 180, 255, 0.5);
+  color: #9fc1ea;
+  text-decoration-color: rgba(159, 193, 234, 0.5);
 }
 :root[data-bs-theme="dark"] main > .container > nav[aria-label="Breadcrumb"] .breadcrumb-item a:hover,
 :root[data-bs-theme="dark"] main > .container > nav[aria-label="Breadcrumb"] .breadcrumb-item a:focus-visible {
@@ -677,16 +697,35 @@ html:not(.member-page-hydrated).auth-lifetime #dashboardSection.d-none {
 /* Tertiary ("ghost") button — see button-hierarchy comment near `.btn-warning`.
    No border, brand-tinted text, subtle hover surface. Use for low-emphasis
    side actions that share space with a stronger primary/outline CTA. */
+/* Secondary buttons in ink navy, the partner of the amber primary. Bootstrap's
+   own outline-primary was bright #0d6efd blue, the one colour on the site that
+   belonged to neither half of the brand. */
+.btn-outline-primary {
+  --bs-btn-color: #1d3358;
+  --bs-btn-border-color: rgba(29, 51, 88, 0.45);
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-hover-bg: #1d3358;
+  --bs-btn-hover-border-color: #1d3358;
+  --bs-btn-focus-shadow-rgb: 29, 51, 88;
+  --bs-btn-active-color: #ffffff;
+  --bs-btn-active-bg: #0d1a30;
+  --bs-btn-active-border-color: #0d1a30;
+  --bs-btn-disabled-color: rgba(29, 51, 88, 0.6);
+  --bs-btn-disabled-bg: transparent;
+  --bs-btn-disabled-border-color: rgba(29, 51, 88, 0.3);
+  font-weight: 600;
+}
+
 .btn-ghost {
-  --bs-btn-color: var(--bs-link-color, #0d6efd);
+  --bs-btn-color: var(--bs-link-color, #2a5384);
   --bs-btn-bg: transparent;
   --bs-btn-border-color: transparent;
-  --bs-btn-hover-color: var(--bs-link-hover-color, #0a58ca);
-  --bs-btn-hover-bg: rgba(13, 110, 253, 0.08);
+  --bs-btn-hover-color: var(--bs-link-hover-color, #1d3358);
+  --bs-btn-hover-bg: rgba(var(--bs-link-color-rgb), 0.08);
   --bs-btn-hover-border-color: transparent;
-  --bs-btn-focus-shadow-rgb: 13, 110, 253;
-  --bs-btn-active-color: var(--bs-link-hover-color, #0a58ca);
-  --bs-btn-active-bg: rgba(13, 110, 253, 0.12);
+  --bs-btn-focus-shadow-rgb: var(--bs-link-color-rgb);
+  --bs-btn-active-color: var(--bs-link-hover-color, #1d3358);
+  --bs-btn-active-bg: rgba(var(--bs-link-color-rgb), 0.12);
   --bs-btn-active-border-color: transparent;
   --bs-btn-disabled-color: rgba(53, 65, 79, 0.5);
   --bs-btn-disabled-bg: transparent;
@@ -704,11 +743,11 @@ html:not(.member-page-hydrated).auth-lifetime #dashboardSection.d-none {
 }
 
 :root[data-bs-theme="dark"] .btn-ghost {
-  --bs-btn-color: #9ec5fe;
-  --bs-btn-hover-color: #cfe2ff;
-  --bs-btn-hover-bg: rgba(158, 197, 254, 0.12);
-  --bs-btn-active-color: #cfe2ff;
-  --bs-btn-active-bg: rgba(158, 197, 254, 0.18);
+  --bs-btn-color: #9fc1ea;
+  --bs-btn-hover-color: #cfe0f5;
+  --bs-btn-hover-bg: rgba(159, 193, 234, 0.12);
+  --bs-btn-active-color: #cfe0f5;
+  --bs-btn-active-bg: rgba(159, 193, 234, 0.18);
 }
 
 /* Bootstrap's .btn-outline-dark uses near-black text and border, which
@@ -751,16 +790,16 @@ html:not(.member-page-hydrated).auth-lifetime #dashboardSection.d-none {
    "text-emphasis" tokens (the same ones .text-primary swaps to in dark
    mode) so the outline buttons stay on-brand but readable. */
 :root[data-bs-theme="dark"] .btn-outline-primary {
-  --bs-btn-color: #6ea8fe;
-  --bs-btn-border-color: rgba(110, 168, 254, 0.65);
+  --bs-btn-color: #9fc1ea;
+  --bs-btn-border-color: rgba(159, 193, 234, 0.6);
   --bs-btn-hover-color: #0f172a;
-  --bs-btn-hover-bg: #6ea8fe;
-  --bs-btn-hover-border-color: #6ea8fe;
+  --bs-btn-hover-bg: #9fc1ea;
+  --bs-btn-hover-border-color: #9fc1ea;
   --bs-btn-active-color: #0f172a;
-  --bs-btn-active-bg: #6ea8fe;
-  --bs-btn-active-border-color: #6ea8fe;
-  --bs-btn-disabled-color: rgba(110, 168, 254, 0.55);
-  --bs-btn-disabled-border-color: rgba(110, 168, 254, 0.25);
+  --bs-btn-active-bg: #9fc1ea;
+  --bs-btn-active-border-color: #9fc1ea;
+  --bs-btn-disabled-color: rgba(159, 193, 234, 0.55);
+  --bs-btn-disabled-border-color: rgba(159, 193, 234, 0.25);
 }
 
 :root[data-bs-theme="dark"] .btn-outline-success {
@@ -911,14 +950,7 @@ button[aria-disabled="true"]:not(:disabled):focus-visible {
 }
 
 .share-action-button {
-  box-shadow: 0 0.35rem 0.9rem rgba(255, 124, 53, 0.28);
-  border-width: 2px;
-}
-
-.share-action-button:hover,
-.share-action-button:focus-visible {
-  transform: translateY(-1px);
-  box-shadow: 0 0.55rem 1.1rem rgba(255, 124, 53, 0.35);
+  border-width: 1px;
 }
 
 
@@ -999,7 +1031,7 @@ button[aria-disabled="true"]:not(:disabled):focus-visible {
 .content-panel,
 .feature-card,
 .faq-card,
-.stat-card { background: var(--color-surface); border-radius: var(--radius-xl); }
+.stat-card { background: var(--color-surface-strong); border-radius: var(--radius-2xl); }
 
 :root[data-bs-theme="dark"] .content-panel,
 :root[data-bs-theme="dark"] .feature-card,
@@ -1884,6 +1916,20 @@ button[aria-disabled="true"]:not(:disabled):focus-visible {
   color: var(--section-kicker-color);
 }
 
+/* Short amber rule in front of every kicker: one repeated mark that ties the
+   section headings together across pages. */
+.section-kicker::before {
+  content: "";
+  display: inline-block;
+  inline-size: 1.5rem;
+  block-size: 2px;
+  margin-inline-end: 0.6rem;
+  vertical-align: 0.3em;
+  border-radius: 2px;
+  background: currentColor;
+  opacity: 0.85;
+}
+
 .metric-value {
   font-size: var(--font-size-4xl);
   font-weight: 700;
@@ -1894,8 +1940,8 @@ button[aria-disabled="true"]:not(:disabled):focus-visible {
   align-items: center;
   padding: 0.35rem 0.7rem;
   border-radius: 999px;
-  background: rgba(var(--bs-primary-rgb), 0.08);
-  color: var(--bs-primary);
+  background: rgba(var(--bs-link-color-rgb), 0.1);
+  color: var(--bs-link-color);
   font-weight: 600;
   margin: 0.25rem 0.35rem 0.25rem 0;
 }
@@ -1904,42 +1950,45 @@ button[aria-disabled="true"]:not(:disabled):focus-visible {
 .table-shell,
 .form-shell { background: var(--color-surface); }
 
+/* The footer is warm charcoal in both themes, the same tone as the navbar, so
+   every page is bookended by the same two dark bands. Headings take the
+   bright amber used for kickers on dark surfaces. Contrast on #1f1b16: body
+   #d6cfc4 11.6:1, muted #a8a093 6.9:1, links #ece6dc 14.4:1, amber 10.0:1. */
 footer.site-footer {
-  border-top: 1px solid var(--color-border-dark);
-  background: rgba(15, 23, 42, 0.92);
-  color: #cbd5e1;
+  border-top: 3px solid var(--brand-amber);
+  background: #1f1b16;
+  color: #d6cfc4;
+  --bs-link-color-rgb: 236, 230, 220;
+}
+
+:root[data-bs-theme="dark"] footer.site-footer {
+  background: #17130f;
 }
 
 footer.site-footer .text-muted {
-  color: #94a3b8 !important;
+  color: #a8a093 !important;
 }
 
 footer.site-footer a {
-  color: #93c5fd;
+  color: #ece6dc;
 }
 
 footer.site-footer a:hover,
 footer.site-footer a:focus-visible {
-  color: #bfdbfe;
+  color: #fbbf24;
 }
 
-:root[data-bs-theme="light"] footer.site-footer {
-  border-top: 1px solid var(--color-border-subtle);
-  background: rgba(255, 255, 255, 0.65);
-  color: inherit;
+footer.site-footer .site-legal-link-button,
+footer.site-footer .site-version__button,
+:root[data-bs-theme="dark"] footer.site-footer .site-legal-link-button {
+  color: #ece6dc;
 }
 
-:root[data-bs-theme="light"] footer.site-footer .text-muted {
-  color: var(--bs-secondary-color) !important;
-}
-
-:root[data-bs-theme="light"] footer.site-footer a {
-  color: var(--bs-primary);
-}
-
-:root[data-bs-theme="light"] footer.site-footer a:hover,
-:root[data-bs-theme="light"] footer.site-footer a:focus-visible {
-  color: var(--bs-link-hover-color, var(--bs-primary));
+footer.site-footer .site-legal-link-button:hover,
+footer.site-footer .site-legal-link-button:focus-visible,
+footer.site-footer .site-version__button:hover,
+footer.site-footer .site-version__button:focus-visible {
+  color: #fbbf24;
 }
 
 /* 3-column wayfinding grid prepended to every site footer (audit Pol14).
@@ -1949,12 +1998,13 @@ footer.site-footer a:focus-visible {
   padding-bottom: 0.5rem;
 }
 .site-footer-heading {
+  font-family: var(--brand-body-font);
   font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  margin: 0 0 0.55rem;
-  color: inherit;
+  margin: 0 0 0.7rem;
+  color: #fbbf24;
 }
 .site-footer-list {
   list-style: none;
@@ -1962,8 +2012,8 @@ footer.site-footer a:focus-visible {
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
-  font-size: 0.85rem;
+  gap: 0.45rem;
+  font-size: 0.9rem;
 }
 .site-footer-list a {
   text-decoration: none;
@@ -1988,6 +2038,16 @@ footer.site-footer a:focus-visible {
   border-color: var(--color-border-dark, rgba(255,255,255,.08));
 }
 .gematria-result .gematria-prompt { margin-bottom: .5rem; }
+.gematria-result .gematria-total,
+#results-shell .result-card .gematria-total { font-family: var(--brand-heading-font); font-variation-settings: "opsz" 96; color: #1d3358; }
+:root[data-bs-theme="dark"] .gematria-result .gematria-total,
+:root[data-bs-theme="dark"] #results-shell .result-card .gematria-total { color: #f8fafc; }
+.gematria-result .gematria-total .inline-button,
+#results-shell .result-card .gematria-total .inline-button { color: inherit; text-decoration-thickness: 2px; text-decoration-color: rgba(var(--brand-amber-rgb), 0.6); text-underline-offset: 0.12em; }
+#results-shell .result-card .gematria-total { font-size: 2.4rem; font-weight: 700; line-height: 1.05; margin: .25rem 0 .5rem; }
+#results-shell .result-card .gematria-total .inline-button { font-size: inherit; font-weight: inherit; padding: 0; }
+#results-shell .result-card .gematria-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .5rem; margin-bottom: .35rem; }
+#results-shell .result-card .name-result-letters { margin-bottom: .75rem; }
 .gematria-result .gematria-total { font-size: 3rem; font-weight: 800; line-height: 1.05; margin-bottom: .65rem; letter-spacing: -.01em; }
 .gematria-result .gematria-total .inline-button { font-size: inherit; font-weight: inherit; padding: 0; }
 .gematria-result .gematria-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .6rem; margin-bottom: .35rem; }
@@ -1999,15 +2059,15 @@ footer.site-footer a:focus-visible {
   border-radius: 999px;
   font-size: .8rem;
   font-weight: 600;
-  background: rgba(var(--bs-primary-rgb), .1);
-  color: var(--bs-primary);
+  background: rgba(var(--bs-link-color-rgb), .1);
+  color: var(--bs-link-color);
   text-decoration: none;
   vertical-align: middle;
   margin-left: .25rem;
 }
 .definition-pill:hover,
 .definition-pill:focus-visible {
-  background: rgba(var(--bs-primary-rgb), .18);
+  background: rgba(var(--bs-link-color-rgb), .18);
   text-decoration: none;
 }
 
@@ -2015,8 +2075,9 @@ footer.site-footer a:focus-visible {
   margin: .5rem 0 .25rem;
   padding: .65rem .85rem;
   border-radius: 8px;
-  background: rgba(255,255,255,.55);
+  background: rgba(255,255,255,.7);
 }
+:root[data-bs-theme="dark"] .related-words-teaser-preview { background: rgba(0,0,0,.2); }
 .related-words-teaser-group { display: block; font-size: .95rem; }
 .related-words-teaser-group + .related-words-teaser-group { margin-top: .15rem; }
 .related-words-teaser-heading { font-weight: 600; }
@@ -2228,7 +2289,7 @@ button.definition-link:focus-visible {
 
 .blog-carousel .carousel-control-prev-icon,
 .blog-carousel .carousel-control-next-icon {
-  background-color: rgba(var(--bs-primary-rgb), 0.9);
+  background-color: #1d3358;
   border-radius: 50%;
   background-size: 55% 55%;
 }
@@ -2237,7 +2298,7 @@ button.definition-link:focus-visible {
   width: 0.8rem;
   height: 0.8rem;
   border-radius: 50%;
-  background-color: rgba(var(--bs-primary-rgb), 0.35);
+  background-color: rgba(29, 51, 88, 0.3);
 }
 
 .blog-slide-card,
@@ -3326,14 +3387,14 @@ body.page-render-pending footer {
   border: 0;
   background: none;
   font: inherit;
-  color: var(--bs-primary);
+  color: var(--bs-link-color);
   text-decoration: none;
   cursor: pointer;
 }
 
 .site-legal-link-button:hover,
 .site-legal-link-button:focus-visible {
-  color: #21496f;
+  color: var(--bs-link-hover-color);
   text-decoration: underline;
 }
 
@@ -4064,8 +4125,10 @@ a.badge,
 }
 
 .feature-card-icon {
-  background: var(--color-surface-dark);
-  border: 1px solid var(--color-border-dark);
+  background: var(--color-surface-strong);
+  border: 1px solid var(--color-border-soft);
+  box-shadow: var(--shadow-sm);
+  color: var(--color-text);
   border-radius: var(--radius-xl);
   padding: 1.5rem;
   height: 100%;
@@ -4078,6 +4141,13 @@ a.badge,
 .feature-card-icon:hover {
   transform: translateY(-2px);
   border-color: rgba(var(--brand-amber-rgb), 0.55);
+  box-shadow: var(--shadow-card-hover);
+}
+
+:root[data-bs-theme="dark"] .feature-card-icon {
+  background: var(--color-surface-dark);
+  border-color: var(--color-border-dark);
+  color: #e6ebf2;
 }
 
 /* The homepage cards are anchors: they describe a tool and now lead to it.
@@ -4139,10 +4209,14 @@ a.feature-card-icon:focus-visible .feature-card-icon__title::after {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: rgba(var(--brand-amber-rgb), 0.22);
-  border: 1px solid rgba(var(--brand-amber-rgb), 0.4);
-  color: var(--brand-amber);
+  background: rgba(var(--brand-amber-rgb), 0.12);
+  border: 1px solid rgba(var(--brand-amber-rgb), 0.3);
+  color: var(--brand-amber-hover);
   box-shadow: 0 0 0 4px rgba(var(--brand-amber-rgb), 0.06);
+}
+
+:root[data-bs-theme="dark"] .feature-card-icon__icon {
+  color: #fbbf24;
 }
 
 .feature-card-icon__icon svg {
@@ -4155,14 +4229,22 @@ a.feature-card-icon:focus-visible .feature-card-icon__title::after {
   font-size: 1.15rem;
   font-weight: 600;
   margin: 0;
-  color: var(--color-text-on-dark);
+  color: #1f2937;
 }
 
 .feature-card-icon__body {
   font-size: 0.95rem;
   line-height: 1.5;
-  color: rgba(226, 232, 240, 0.78);
+  color: var(--color-text-muted);
   margin: 0;
+}
+
+:root[data-bs-theme="dark"] .feature-card-icon__title {
+  color: var(--color-text-on-dark);
+}
+
+:root[data-bs-theme="dark"] .feature-card-icon__body {
+  color: rgba(226, 232, 240, 0.78);
 }
 
 @media (max-width: 1199.98px) {
@@ -4317,24 +4399,53 @@ a.feature-card-icon:focus-visible .feature-card-icon__title::after {
 .learning-path-promo {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(135deg, #0d1a30 0%, #1d3358 60%, #b45309 100%);
-  color: #fff;
-  border: 1px solid rgba(251, 191, 36, 0.35);
-  box-shadow: 0 1rem 2rem -1rem rgba(13, 26, 48, 0.45);
 }
 
-.learning-path-promo .section-kicker {
-  color: #fde68a;
-  letter-spacing: 0.08em;
+/* One amber "join" panel for every sign-up / learning-path invitation (the
+   home page promo, the calculator nudge and the member-history box). They
+   used to be a navy-to-orange gradient, a yellow-to-green gradient and a
+   grey alert: three looks for the same ask. Cream amber tint, amber hairline
+   and a solid amber edge; text stays the page ink (12+:1). */
+.join-panel,
+.learning-path-nudge {
+  background: #fdf5e7;
+  border: 1px solid rgba(var(--brand-amber-rgb), 0.28);
+  border-inline-start: 4px solid var(--brand-amber);
+  border-radius: var(--radius-xl);
+  color: #1f2937;
+  box-shadow: none;
 }
 
-.learning-path-promo h2 {
-  font-family: "Fraunces", "Source Serif Pro", Georgia, serif;
-  color: #fff;
+.join-panel {
+  padding: 1rem 1.25rem;
 }
 
-.learning-path-promo p {
-  color: rgba(255, 255, 255, 0.92);
+.join-panel h2,
+.join-panel strong {
+  color: #1f2937;
+}
+
+.join-panel .text-muted,
+.join-panel p {
+  color: #4b5563 !important;
+}
+
+:root[data-bs-theme="dark"] .join-panel,
+:root[data-bs-theme="dark"] .learning-path-nudge {
+  background: rgba(var(--brand-amber-rgb), 0.14);
+  border-color: rgba(251, 191, 36, 0.3);
+  border-inline-start-color: #f59e0b;
+  color: #f8fafc;
+}
+
+:root[data-bs-theme="dark"] .join-panel h2,
+:root[data-bs-theme="dark"] .join-panel strong {
+  color: #f8fafc;
+}
+
+:root[data-bs-theme="dark"] .join-panel .text-muted,
+:root[data-bs-theme="dark"] .join-panel p {
+  color: #cbd5e1 !important;
 }
 
 .learning-path-promo__steps {
@@ -4368,10 +4479,6 @@ a.feature-card-icon:focus-visible .feature-card-icon__title::after {
   flex: 0 0 auto;
 }
 
-.learning-path-promo .btn-warning {
-  color: #1d1306;
-}
-
 .learning-path-promo .btn-outline-light:hover,
 .learning-path-promo .btn-outline-light:focus-visible {
   color: #0d1a30;
@@ -4382,10 +4489,6 @@ a.feature-card-icon:focus-visible .feature-card-icon__title::after {
 .learning-path-promo--slim h2 {
   font-size: 1rem;
   line-height: 1.35;
-}
-
-.learning-path-promo--slim p {
-  color: rgba(255, 255, 255, 0.8);
 }
 
 /* On phones the column stack leaves the badge floating alone above the
@@ -4439,10 +4542,6 @@ a.feature-card-icon:focus-visible .feature-card-icon__title::after {
   align-items: center;
   gap: 0.85rem;
   padding: 0.75rem 1rem;
-  border-radius: 0.75rem;
-  background: linear-gradient(135deg, rgba(254, 243, 199, 0.85) 0%, rgba(220, 252, 231, 0.85) 100%);
-  border: 1px solid rgba(217, 119, 6, 0.35);
-  color: #1f2937;
 }
 
 .learning-path-nudge__icon {
@@ -4498,12 +4597,6 @@ a.feature-card-icon:focus-visible .feature-card-icon__title::after {
     flex: 1 0 100%;
     padding-block: 0.55rem;
   }
-}
-
-:root[data-bs-theme="dark"] .learning-path-nudge {
-  background: linear-gradient(135deg, rgba(120, 53, 15, 0.55) 0%, rgba(6, 78, 59, 0.55) 100%);
-  border-color: rgba(251, 191, 36, 0.45);
-  color: #f8fafc;
 }
 
 :root[data-bs-theme="dark"] .learning-path-nudge__lead {
@@ -4744,7 +4837,7 @@ nav.legal-copy ol > li + li,
     left: 0;
     right: 0;
     z-index: 1030;
-    background: var(--bs-dark, #212529);
+    background: #1f1b16;
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
     padding: 0.75rem 0;
     max-height: calc(100vh - 100%);
@@ -4752,7 +4845,9 @@ nav.legal-copy ol > li + li,
   }
 
   .navbar-toggler {
-    padding: 0.5rem 0.75rem;
+    /* 44px: WCAG 2.5.5 target size; it measured about 38px. */
+    min-height: 44px;
+    padding: 0.5rem 0.85rem;
     border: 1px solid rgba(255, 255, 255, 0.25);
     border-radius: var(--radius-sm);
     display: inline-flex;
@@ -5405,7 +5500,7 @@ nav.legal-copy ol > li + li,
 :root[data-bs-theme="dark"] .site-legal-link-button,
 :root[data-bs-theme="dark"] .legal-related-strip a,
 :root[data-bs-theme="dark"] .news-inline-link {
-  color: #93c5fd;
+  color: #9fc1ea;
 }
 
 /* Bootstrap's outline buttons keep their light-mode colour inside tinted
@@ -5542,4 +5637,17 @@ nav.legal-copy ol > li + li,
   content: "";
   flex: 1 1 auto;
   border-top: 1px solid var(--bs-border-color);
+}
+
+/* Calculator and Forum became top-level header links, so between 992px and
+   1199px the bar runs out of room: shrink the SiteSeeker pill to its icon
+   (its aria-label still names it) and keep "Log in" on one line. */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .nav-search-link__label,
+  .nav-search-link__kbd {
+    display: none !important;
+  }
+  .navbar-nav .nav-link {
+    white-space: nowrap;
+  }
 }

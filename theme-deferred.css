@@ -70,10 +70,22 @@ body:has(.cookie-consent-banner--visible) .back-to-top-button {
   left: 0;
   right: 0;
   z-index: var(--z-banner);
-  background: #1e293b;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  /* Warm charcoal with an amber edge, the same pair as the navbar and footer.
+     Text on #1f1b16: body #c9c1b4 9.6:1, options #d6cfc4 11.1:1, link
+     #fbbf24 10.3:1. */
+  background: #1f1b16;
+  border-top: 3px solid var(--brand-amber, #b45309);
   box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.45);
   padding: 0.875rem 1rem;
+  /* The home indicator on notched phones sits over the bottom edge. */
+  padding-bottom: max(0.875rem, env(safe-area-inset-bottom));
+  /* With Customize open on a short or landscape phone the banner grew past
+     the top of the screen and its first lines could not be reached. Cap it
+     to the visible viewport and let it scroll. */
+  max-height: calc(100vh - 0.5rem);
+  max-height: calc(100dvh - 0.5rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   transform: translateY(100%);
   transition: transform 0.3s ease;
 }
@@ -96,27 +108,29 @@ body:has(.cookie-consent-banner--visible) .back-to-top-button {
   flex: 1;
   margin: 0;
   font-size: 0.875rem;
-  color: #94a3b8;
+  color: #c9c1b4;
   line-height: 1.5;
   min-width: 200px;
 }
 
 .cookie-consent-link {
-  color: #93c5fd;
+  color: #fbbf24;
   text-decoration: underline;
   white-space: nowrap;
 }
 
 .cookie-consent-link:hover,
 .cookie-consent-link:focus-visible {
-  color: #bfdbfe;
+  color: #fde68a;
 }
 
 .cookie-consent-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.5rem;
   flex-shrink: 0;
 }
+
 
 .cookie-consent-btn {
   padding: 0.65rem 1.2rem;
@@ -130,15 +144,15 @@ body:has(.cookie-consent-banner--visible) .back-to-top-button {
 }
 
 .cookie-consent-btn--accept {
-  background: #2563eb;
-  color: #fff;
-  border-color: #2563eb;
+  background: #b45309; /* --brand-amber */
+  color: #fff; /* 5.02:1 */
+  border-color: var(--brand-amber, #b45309);
 }
 
 .cookie-consent-btn--accept:hover,
 .cookie-consent-btn--accept:focus-visible {
-  background: #1d4ed8;
-  border-color: #1d4ed8;
+  background: #92400e; /* --brand-amber-hover */
+  border-color: var(--brand-amber-hover, #92400e);
 }
 
 /* Decline must be visually equivalent to Accept (GDPR / EDPB guidance:
@@ -174,7 +188,7 @@ body:has(.cookie-consent-banner--visible) .back-to-top-button {
 
 .cookie-consent-options {
   flex-basis: 100%;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
   padding-top: 0.875rem;
   display: flex;
   flex-direction: column;
@@ -185,7 +199,7 @@ body:has(.cookie-consent-banner--visible) .back-to-top-button {
   display: flex;
   align-items: flex-start;
   gap: 0.625rem;
-  color: #cbd5e1;
+  color: #d6cfc4;
   font-size: 0.875rem;
   line-height: 1.45;
   cursor: pointer;
@@ -196,7 +210,7 @@ body:has(.cookie-consent-banner--visible) .back-to-top-button {
   margin-top: 0.2rem;
   width: 1.05rem;
   height: 1.05rem;
-  accent-color: #2563eb;
+  accent-color: var(--brand-amber, #b45309);
   flex-shrink: 0;
 }
 
@@ -207,15 +221,40 @@ body:has(.cookie-consent-banner--visible) .back-to-top-button {
 }
 
 .cookie-consent-btn--save {
-  background: #2563eb;
-  color: #fff;
-  border-color: #2563eb;
+  background: #b45309; /* --brand-amber */
+  color: #fff; /* 5.02:1 */
+  border-color: var(--brand-amber, #b45309);
 }
 
 .cookie-consent-btn--save:hover,
 .cookie-consent-btn--save:focus-visible {
-  background: #1d4ed8;
-  border-color: #1d4ed8;
+  background: #92400e; /* --brand-amber-hover */
+  border-color: var(--brand-amber-hover, #92400e);
+}
+
+/* Phones: the three buttons did not wrap, so below about 400px "Accept all"
+   ran off the right edge. Decline and Accept now share the first row at equal
+   width (rejecting stays as easy as accepting) and Customize takes the row
+   below. */
+@media (max-width: 575.98px) {
+  .cookie-consent-actions {
+    flex: 1 1 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .cookie-consent-btn {
+    padding-inline: 0.75rem;
+  }
+  .cookie-consent-btn--accept {
+    order: 2;
+  }
+  .cookie-consent-btn--customize {
+    order: 3;
+    grid-column: 1 / -1;
+  }
+  .cookie-consent-options__actions .cookie-consent-btn--save {
+    flex: 1 1 100%;
+  }
 }
 
 /* ===== print (extracted from theme.css for async load) ===== */

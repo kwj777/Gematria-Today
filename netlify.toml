@@ -148,21 +148,12 @@
   to = "/.netlify/functions/word-page?kind=value&key=:value"
   status = 200
 
-# Sitemap index plus fixed-size chunks. A single sitemap over 30k+ words meant
-# one request sorting every row and writing a multi-megabyte cache entry, which
-# is what returned 502.
-[[redirects]]
-  from = "/sitemap-words.xml"
-  to = "/.netlify/functions/sitemap-words-xml?index=1"
-  status = 200
-
-# Full-segment placeholder, like /blog/:slug and /b/:username. A placeholder in
-# the middle of a filename (sitemap-words-:page.xml) is not a pattern this repo
-# has ever proven works.
-[[redirects]]
-  from = "/sitemap-words/:page"
-  to = "/.netlify/functions/sitemap-words-xml?page=:page"
-  status = 200
+# /sitemap-words.xml is a static file the build writes from code
+# (scripts/build-words-sitemap.mjs; the rule is in
+# netlify/functions/_sitemap-words.mjs). It used to be a function reading the
+# words table, served as an index over /sitemap-words/1..N chunks that listed
+# 10,022 thin generated pages. Those chunk URLs now 404, which is what Google
+# should see for a sitemap that no longer exists.
 
 [[redirects]]
   from = "/b/:username"
@@ -388,6 +379,12 @@
   force = true
 
 [[redirects]]
+  from = "/gematria-news-calculator"
+  to = "/gematria-news-calculator.html"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/gematria-pattern-grouping"
   to = "/gematria-pattern-grouping.html"
   status = 301
@@ -575,6 +572,13 @@
 
 [[headers]]
   for = "/sitemap.xml"
+  [headers.values]
+    Content-Type = "application/xml; charset=UTF-8"
+    X-Robots-Tag = "all"
+    Cache-Control = "public, max-age=300"
+
+[[headers]]
+  for = "/sitemap-words.xml"
   [headers.values]
     Content-Type = "application/xml; charset=UTF-8"
     X-Robots-Tag = "all"

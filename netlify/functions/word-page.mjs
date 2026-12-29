@@ -13,6 +13,7 @@ import { applyRateLimit, assertEndpointEnabled, buildCacheKey, documentSecurityH
 import { englishGematria, digitalRoot, gematriaLetters, wordHasValue } from './englishGematria.mjs';
 import { isIndexableWord, isPublishableWord, hasEnoughSearches, hasEnoughSharedWords, parseGematriaValue } from './_words.mjs';
 import { FEATURED_WORDS, featuredWordPath, getFeaturedWord } from './_featured-words.mjs';
+import { getSearchEarnedWord, searchEarnedWordPath } from './_search-earned-words.mjs';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -249,7 +250,7 @@ export function linkableRelated(words) {
   const linkable = new Set();
   for (const row of words) {
     if (!isPublishableWord(row.word)) continue;
-    if (getFeaturedWord(row.word) || (enoughShared && hasEnoughSearches(row))) {
+    if (getFeaturedWord(row.word) || getSearchEarnedWord(row.word) || (enoughShared && hasEnoughSearches(row))) {
       linkable.add(String(row.word).toLowerCase());
     }
   }
@@ -260,7 +261,10 @@ function relatedItem(word, linkable) {
   if (!linkable.has(String(word).toLowerCase())) {
     return `<li>${escapeHtml(word)}</li>`;
   }
-  return `<li><a href="${getFeaturedWord(word) ? featuredWordPath(word) : `/w/${encodeURIComponent(word)}`}">${escapeHtml(word)}</a></li>`;
+  const href = getFeaturedWord(word)
+    ? featuredWordPath(word)
+    : getSearchEarnedWord(word) ? searchEarnedWordPath(getSearchEarnedWord(word)) : `/w/${encodeURIComponent(word)}`;
+  return `<li><a href="${href}">${escapeHtml(word)}</a></li>`;
 }
 
 function relatedList(others, { value, emptyMessage, linkable }) {
@@ -310,9 +314,14 @@ export function renderWordPage(word, value, words, { noindex = false } = {}) {
   const baseRoot = isBaseRootValue(value);
   const featured = getFeaturedWord(word);
   const displayWord = featured ? featured.word : word;
+  // A search-earned word keeps the spelling Google already indexed and the
+  // words sitemap lists (_search-earned-words.mjs).
+  const earned = featured ? null : getSearchEarnedWord(word);
   const canonical = featured
     ? `${SITE_ORIGIN}${featuredWordPath(featured.word)}`
-    : `${SITE_ORIGIN}/w/${encodeURIComponent(canonicalWordForm(word, words))}`;
+    : earned
+      ? `${SITE_ORIGIN}${searchEarnedWordPath(earned)}`
+      : `${SITE_ORIGIN}/w/${encodeURIComponent(canonicalWordForm(word, words))}`;
   const title = `${displayWord} in English Gematria = ${value} | Gematria.Today`;
   const description = featured
     ? `"${displayWord}" has an English gematria value of ${value} (digital root ${root}). ${featured.note}`
@@ -500,10 +509,13 @@ export default async function onRequest(request) {
     // it just isn't something to put in front of a search engine.
     const sharedWordCount = publishableRelated(words, null).length;
     // A featured word is indexed on its written note, without waiting for
-    // demand to accumulate in the words table.
+    // demand to accumulate in the words table, and a search-earned word on
+    // the impressions Google has already given it. Both are what the words
+    // sitemap lists, so the sitemap never names a noindex page.
     const noindex = route.kind === 'word'
       ? !(isPublishableWord(route.key)
         && (getFeaturedWord(route.key)
+          || getSearchEarnedWord(route.key)
           || (hasEnoughSearches({ search_count: cached.payload?.searchCount || 0 })
             && hasEnoughSharedWords(sharedWordCount))))
       // A value page is a genuine aggregation -- every word in the database

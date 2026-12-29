@@ -74,7 +74,7 @@ test('the shared header object cannot be mutated by a caller', () => {
 test('function-rendered documents send the security headers', async () => {
   // Cheaper than booting the function: assert the response builders route
   // through the shared helper rather than hand-rolling a headers object.
-  for (const file of ['word-page.mjs', 'sitemap-words-xml.mjs']) {
+  for (const file of ['word-page.mjs']) {
     const source = await fs.readFile(new URL(`../netlify/functions/${file}`, import.meta.url), 'utf8');
     assert.match(source, /documentSecurityHeaders\(/, `${file} does not send the document security headers`);
     assert.doesNotMatch(

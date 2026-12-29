@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { baseRows, installFakeNeon, MEMBER_COOKIE } from './helpers/fake-neon.mjs';
 import englishGematriaRoute, { englishGematria, extractKindFromEvent, isNameLookup, storesLookup } from '../netlify/functions/englishGematria.mjs';
 import wordPageRoute, { renderValuePage, renderWordPage } from '../netlify/functions/word-page.mjs';
-import { pageLocs } from '../netlify/functions/sitemap-words-xml.mjs';
+import { wordSitemapEntries } from '../netlify/functions/_sitemap-words.mjs';
 import wordnikDefinitionRoute from '../netlify/functions/wordnikDefinition.mjs';
 import wordnikRelatedWordsRoute from '../netlify/functions/wordnikRelatedWords.mjs';
 import {
@@ -75,7 +75,7 @@ test('free text, digits and long phrases are not stored', () => {
 });
 
 test('the SQL pattern is the same rule the JavaScript applies', () => {
-  // sitemap-words-xml.mjs runs STORABLE_WORD_PATTERN inside Postgres. It is
+  // The sitemap used to run STORABLE_WORD_PATTERN inside Postgres. It is
   // built only from literal characters, bracket ranges, groups and bounds,
   // which both regex engines read the same way.
   assert.ok(!/\\/.test(STORABLE_WORD_PATTERN), 'no escapes, which the two engines read differently');
@@ -274,7 +274,7 @@ test('legacy rows that fail the gate stay in the table but are not published', (
   assert.ok(!html.includes('my ex john smith'), 'a value page must not list it');
   assert.match(html, /5 words share this value/);
   assert.ok(!renderWordPage('light', 336, [{ word: 'Call 555 0100 for loans', search_count: 9 }]).includes('555'));
-  assert.deepEqual(pageLocs({ page: 2, values: [], words: ['light', ...SPAM] }), ['/w/light']);
+  assert.deepEqual(wordSitemapEntries({ featured: [], earned: ['light', ...SPAM] }).map((entry) => entry.path), ['/w/light']);
 });
 
 function wordPageRows(rows, selfCount) {
@@ -304,13 +304,9 @@ test('a value page lists only words that pass the gate and stays indexable on th
   assert.match(html, /<meta name="robots" content="index,follow" \/>/);
 });
 
-test('the sitemap counts and lists only rows that pass the gate', () => {
-  const sitemap = read('../netlify/functions/sitemap-words-xml.mjs');
-  assert.match(sitemap, /const LOOKS_LIKE_A_WORD = STORABLE_WORD_PATTERN;/);
-  assert.equal((sitemap.match(/BTRIM\(word\) ~ \$\{LOOKS_LIKE_A_WORD\}/g) || []).length, 3, 'every query applies the rule');
-  assert.equal((sitemap.match(/char_length\(BTRIM\(word\)\) <= \$\{MAX_STORED_WORD_LENGTH\}/g) || []).length, 3);
-  const version = Number(sitemap.match(/const CACHE_VERSION = (\d+)/)[1]);
-  assert.ok(version >= 5, 'the cache version must move with the filter');
+test('the words sitemap never lists a word the publishing rule drops', () => {
+  const paths = wordSitemapEntries({ featured: [], earned: ['fag', 'Buy cheap pills at rxshop dot com', 'A per se'] }).map((entry) => entry.path);
+  assert.deepEqual(paths, ['/w/A%20per%20se']);
 });
 
 test('the privacy policy and FAQ say what the word list publishes', () => {

@@ -70,18 +70,15 @@ test('word pages require demand AND substance, value pages require substance', (
   assert.match(source, /: !hasEnoughSharedWords\(sharedWordCount\)/);
 });
 
-test('the sitemap applies the same two conditions the page applies', () => {
-  const sitemap = read('../netlify/functions/sitemap-words-xml.mjs');
-
-  assert.match(sitemap, /search_count >= \$\{MIN_SEARCHES_FOR_INDEX\}/);
-  assert.match(sitemap, /value_word_count >= \$\{MIN_SHARED_VALUE_WORDS\}/);
-  assert.match(sitemap, /HAVING COUNT\(\*\) >= \$\{MIN_SHARED_VALUE_WORDS\}/);
-
-  // Cached payloads outlive a deploy, so a filtering change that does not move
-  // the cache version keeps serving the old set for its full six-hour TTL.
-  const version = sitemap.match(/const CACHE_VERSION = (\d+)/);
-  assert.ok(version, 'sitemap must declare a cache version');
-  assert.ok(Number(version[1]) >= 4, 'bump CACHE_VERSION when the filtering changes');
+test('the words sitemap lists only pages the page itself marks indexable', async () => {
+  // The sitemap lists featured and search-earned words; word-page.mjs indexes
+  // both regardless of the search gate, so no listed page says noindex.
+  const source = read('../netlify/functions/word-page.mjs');
+  assert.match(source, /getFeaturedWord\(route\.key\)\n\s*\|\| getSearchEarnedWord\(route\.key\)/);
+  const { wordSitemapEntries } = await import('../netlify/functions/_sitemap-words.mjs');
+  for (const { path } of wordSitemapEntries()) {
+    assert.match(path, /^\/w\//, `${path}: only word pages are listed`);
+  }
 });
 
 test('the SQL pre-filter is looser than the JS rule, never tighter', () => {

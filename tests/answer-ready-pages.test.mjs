@@ -11,7 +11,7 @@ const SRC = new URL('../src/', import.meta.url).pathname;
 const read = (page) => readFileSync(join(SRC, page), 'utf8');
 const PAGES = readdirSync(SRC).filter((name) => name.endsWith('.html'));
 
-const ENTITIES = { '&nbsp;': ' ', '&rsquo;': '\u2019', '&lsquo;': '\u2018', '&ldquo;': '\u201c', '&rdquo;': '\u201d', '&mdash;': '\u2014', '&ndash;': '\u2013', '&hellip;': '\u2026', '&middot;': '\u00b7', '&amp;': '&', '&quot;': '"' };
+const ENTITIES = { '&nbsp;': ' ', '&rsquo;': '\u2019', '&lsquo;': '\u2018', '&ldquo;': '\u201c', '&rdquo;': '\u201d', '&mdash;': '\u2014', '&ndash;': '\u2013', '&hellip;': '\u2026', '&middot;': '\u00b7', '&rarr;': '\u2192', '&amp;': '&', '&quot;': '"' };
 function textOf(html) {
   return html
     .replace(/<[^>]+>/g, '')
@@ -43,7 +43,10 @@ for (const page of DIRECT_ANSWER_PAGES) {
     const words = textOf(lead[1]).split(' ').length;
     assert.ok(words >= 40 && words <= 60, `${page} lead is ${words} words`);
   });
+}
 
+// Pages with a visible #faq list. Not all of them open on a direct answer.
+for (const page of [...DIRECT_ANSWER_PAGES, 'how-to-use-gematria.html', 'faq.html']) {
   test(`${page} FAQ structured data matches its visible questions and answers word for word`, () => {
     const html = read(page);
     const faq = jsonLdNodes(html).find((node) => node['@type'] === 'FAQPage');
@@ -104,6 +107,8 @@ test('the English Ordinal vs English Gematria page is built from the engines, no
   assert.equal(data.example.gematria, 444);
   const html = read('english-ordinal-vs-english-gematria.html');
   assert.doesNotMatch(html.slice(html.indexOf('<main')), /<td>\d+<\/td>/, 'table cells must come from the data file');
+  // `d` is set inside the body, so in the head it renders as nothing.
+  assert.doesNotMatch(html.slice(0, html.indexOf('set d =')), /\{\{\s*d\./, 'the head must use ordinalVsGematria, not d');
   assert.match(html, /<link rel="canonical" href="https:\/\/gematria\.today\/english-ordinal-vs-english-gematria\.html" \/>/);
 });
 

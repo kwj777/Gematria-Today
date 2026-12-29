@@ -5,7 +5,7 @@ import fs from 'node:fs/promises';
 import { FEATURED_GROUPS, FEATURED_WORDS, featuredWordPath, getFeaturedWord } from '../netlify/functions/_featured-words.mjs';
 import { isPublishableWord } from '../netlify/functions/_words.mjs';
 import { renderValuePage, renderWordPage } from '../netlify/functions/word-page.mjs';
-import { pageLocs } from '../netlify/functions/sitemap-words-xml.mjs';
+import { wordSitemapEntries } from '../netlify/functions/_sitemap-words.mjs';
 import { STATIC_PATHS } from '../netlify/functions/sitemap-xml.mjs';
 
 test('every featured word is publishable, in a known group, unique, and has a note', () => {
@@ -55,13 +55,15 @@ test('an ordinary word page is unchanged by the featured list', () => {
 });
 
 test('the words sitemap lists every featured word once, under its canonical path', () => {
-  const first = pageLocs({ page: 1, values: [444], words: [] });
+  const paths = wordSitemapEntries().map((entry) => entry.path);
   for (const entry of FEATURED_WORDS) {
-    assert.ok(first.includes(featuredWordPath(entry.word)), entry.word);
+    assert.equal(paths.filter((path) => path === featuredWordPath(entry.word)).length, 1, entry.word);
   }
-  assert.ok(first.includes('/v/444'));
-  // The table's own copy of a featured word is left off the later pages.
-  assert.deepEqual(pageLocs({ page: 2, values: [], words: ['Jesus', 'light'] }), ['/w/light']);
+  // A search-earned word that is also featured is listed once, at the featured path.
+  const both = wordSitemapEntries({ earned: ['JESUS', 'dull-pated'] }).map((entry) => entry.path);
+  assert.equal(both.filter((path) => path.toLowerCase() === '/w/jesus').length, 1);
+  assert.ok(both.includes('/w/jesus'));
+  assert.ok(both.includes('/w/dull-pated'));
 });
 
 test('the Bible names page is in the static sitemap and links every featured word', async () => {

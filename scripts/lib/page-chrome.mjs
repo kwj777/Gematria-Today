@@ -85,6 +85,7 @@ const FOOTER_SECTION_BY_FILE = {
   'gematria-pattern-grouping.html': 'tools',
   'gematria-results.html': 'tools',
   'multi-cipher-calculator.html': 'tools',
+  'gematria-news-calculator.html': 'tools',
   'name-calculator.html': 'tools',
   'tools.html': 'tools',
   'blog.html': 'learn',

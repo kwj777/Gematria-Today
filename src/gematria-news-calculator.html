@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="/early-bootstrap.js"></script>
+
+<!-- Google Analytics bootstrap moved to deferred module -->
+<script defer src="/site-bundle.js"></script>
+
+    <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=2" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Gematria.Today" />
+    <meta name="theme-color" content="#2d547c" />
+    <title>Gematria News Calculator: Headlines and Dates | Gematria.Today</title>
+    <meta name="description" content="Gematria news calculator: paste a headline to see it in {{ newsCalculator.cipherCount }} English ciphers, and enter a date to see its five usual date sums, day of the year and days left." />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="canonical" href="https://gematria.today/gematria-news-calculator.html" />
+    <meta property="og:site_name" content="Gematria.Today" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Gematria News Calculator: Headlines and Dates" />
+    <meta property="og:description" content="A headline in {{ newsCalculator.cipherCount }} English ciphers and a date in its five usual sums, side by side, with every number shown working." />
+    <meta property="og:url" content="https://gematria.today/gematria-news-calculator.html" />
+    <meta property="og:image" content="https://gematria.today/assets/og/calculator-hero-constellation.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Constellation artwork representing linked words and numbers." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Gematria News Calculator: Headlines and Dates" />
+    <meta name="twitter:description" content="A headline in {{ newsCalculator.cipherCount }} English ciphers and a date in its five usual sums, side by side, with every number shown working." />
+    <meta name="twitter:image" content="https://gematria.today/assets/og/calculator-hero-constellation.png" />
+    <meta name="twitter:image:alt" content="Constellation artwork representing linked words and numbers." />
+    <link rel="stylesheet" href="/assets/vendor/bootstrap/css/bootstrap.min.css" />
+    <link rel="preload" as="style" href="/api/public-theme-css" data-promote-stylesheet />
+    <noscript><link rel="stylesheet" href="/api/public-theme-css" /></noscript>
+    <link rel="stylesheet" href="/theme.css" />
+    <link rel="preload" as="style" href="/theme-deferred.css" data-promote-stylesheet />
+    <noscript><link rel="stylesheet" href="/theme-deferred.css" /></noscript>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://gematria.today/" },
+          { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://gematria.today/tools.html" },
+          { "@type": "ListItem", "position": 3, "name": "Gematria News Calculator", "item": "https://gematria.today/gematria-news-calculator.html" }
+        ]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Gematria News Calculator",
+        "url": "https://gematria.today/gematria-news-calculator.html",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "description": "Calculate a news headline in {{ newsCalculator.cipherCount }} English gematria ciphers and a date in its five usual sums, with the day of the year and the days left.",
+        "isAccessibleForFree": true,
+        "dateModified": "2026-12-29",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "author": {"@type": "Person", "@id": "https://gematria.today/about.html#kevin", "name": "Kevin", "jobTitle": "Developer", "url": "https://gematria.today/about.html", "worksFor": {"@type": "Organization", "name": "Lunar Web Studio LLC", "url": "https://lunarwebstudio.com/"}},
+        "publisher": { "@type": "Organization", "name": "Gematria.Today", "url": "https://gematria.today/" }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is a gematria news calculator?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A calculator for the two things news gematria compares: the words of a headline and the date of the event. It adds up the headline in each English cipher and the date in each of the usual date sums, so the numbers can be read side by side."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do you add up a date in gematria?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "There are five common ways, all written month first. For {{ newsCalculator.example.dateLabel }}: {% for sum in newsCalculator.example.sums %}{{ sum.name | lower }}, {{ sum.working }} = {{ sum.total }}{% if not loop.last %}; {% endif %}{% endfor %}. It is also day {{ newsCalculator.example.dayOfYear }} of the year, with {{ newsCalculator.example.daysLeft }} days left."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is this the calculator from the gematria effect news videos?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Gematria.Today is independent and not affiliated with any news gematria channel. It uses the standard English ciphers and the common date sums, and names the method beside every number, so its results can be checked against any other calculator that does the same."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does a match between a headline and a date mean anything?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not on its own. Seven ciphers against seven date numbers give forty-nine chances for a match, so most headlines share a number with most dates by arithmetic alone. Choose the cipher and the date sum before you look, and see the disclaimer for what gematria can and cannot show."
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#mainContent">Skip to main content</a>
+{% nav %}
+{%- set ex = newsCalculator.example %}
+    <main id="mainContent" class="py-5">
+      <div class="container">
+        <noscript>
+          <div class="alert alert-warning" role="alert">
+            <strong>JavaScript is disabled.</strong> The news calculator needs JavaScript to compute values. The worked example below shows every number for one headline and date, and the <a href="/gematria-cipher-chart.html" class="alert-link">cipher chart</a> lists each letter&rsquo;s value.
+          </div>
+        </noscript>
+        <section class="hero-panel hero-panel--compact p-4 p-lg-5 mb-4">
+          <p class="section-kicker mb-3"><a href="/tools.html" class="text-decoration-none">&larr; All tools</a> · News Calculator</p>
+          <h1 class="display-5 fw-bold mb-3">Gematria News Calculator</h1>
+          <p class="lead mb-0">Paste a headline and pick a date. The calculator adds up the headline in {{ newsCalculator.cipherCount }} English ciphers, from English Ordinal (A&nbsp;=&nbsp;1 to Z&nbsp;=&nbsp;26) to Sumerian (A&nbsp;=&nbsp;6 to Z&nbsp;=&nbsp;156), and the date in the five ways news gematria usually adds one up, with the day of the year and the days left. Every date sum shows its working, so you can quote the method with the number.</p>
+        </section>
+
+        <section class="content-panel form-shell p-4 p-lg-5">
+          <h2 class="h4 mb-3">Calculate a headline and a date</h2>
+          <form id="news-form" class="row g-3" novalidate>
+            <div class="col-12">
+              <label class="form-label fw-semibold" for="news-headline">Headline <span class="form-label-suffix text-muted fw-normal">(optional)</span></label>
+              <input id="news-headline" name="headline" type="text" autocomplete="off" autocapitalize="sentences" spellcheck="false" maxlength="300" class="form-control form-control-lg" placeholder="e.g. {{ ex.headline }}" aria-describedby="news-headline-hint" />
+              <p id="news-headline-hint" class="form-text mb-0">Only the letters A to Z count. Numbers, spaces and punctuation are skipped.</p>
+            </div>
+            <div class="col-12 col-md-6">
+              <label class="form-label fw-semibold" for="news-date">Date <span class="form-label-suffix text-muted fw-normal">(optional)</span></label>
+              <input id="news-date" name="date" type="date" class="form-control form-control-lg" aria-describedby="news-date-hint" />
+              <p id="news-date-hint" class="form-text mb-0">Starts on today&rsquo;s date. Use the date the event happened, not the date you read about it.</p>
+            </div>
+            <div class="col-12">
+              <p id="news-error" class="form-text text-danger mt-0 mb-0" role="alert" hidden></p>
+            </div>
+            <div class="col-12 d-flex flex-wrap gap-2">
+              <button type="submit" class="btn btn-warning btn-lg fw-bold">Calculate</button>
+              <button id="news-clear" class="btn btn-outline-secondary" type="button">Clear</button>
+            </div>
+          </form>
+          <p id="news-status" class="small text-muted mt-3 mb-2" role="status" aria-live="polite"></p>
+          <div id="news-results" class="row g-4"></div>
+        </section>
+
+        <section id="worked-example" class="content-panel p-4 p-lg-5 mt-4">
+          <h2 class="h4 mb-3">Worked example: one headline, one date</h2>
+          <p>The headline <q>{{ ex.headline }}</q> has {{ ex.letterCount }} letters. The eclipse it describes crossed North America on {{ ex.dateLabel }}. <a href="{{ ex.href }}">Open this example in the calculator</a>.</p>
+          <div class="row g-4">
+            <div class="col-lg-6">
+              <h3 class="h6">The headline in each cipher</h3>
+              <div class="table-responsive">
+                <table class="table table-sm align-middle mb-0" data-example="ciphers">
+                  <thead><tr><th scope="col">Cipher</th><th scope="col" class="text-end">Total</th></tr></thead>
+                  <tbody>
+                    {%- for cipher in ex.ciphers %}
+                    <tr><th scope="row" class="fw-normal">{{ cipher.cipherName }}</th><td class="text-end fw-semibold" data-cipher="{{ cipher.cipherId }}">{{ cipher.total }}</td></tr>
+                    {%- endfor %}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <h3 class="h6">The date, five ways</h3>
+              <div class="table-responsive">
+                <table class="table table-sm align-middle mb-0" data-example="dates">
+                  <thead><tr><th scope="col">Method</th><th scope="col">Working</th><th scope="col" class="text-end">Total</th></tr></thead>
+                  <tbody>
+                    {%- for sum in ex.sums %}
+                    <tr><th scope="row" class="fw-normal">{{ sum.name }}</th><td><code>{{ sum.working }}</code></td><td class="text-end fw-semibold" data-sum="{{ sum.id }}">{{ sum.total }}</td></tr>
+                    {%- endfor %}
+                  </tbody>
+                </table>
+              </div>
+              <p class="small mt-2 mb-0">{{ ex.dateLabel }} is day <strong data-example="day-of-year">{{ ex.dayOfYear }}</strong> of the year, with <strong data-example="days-left">{{ ex.daysLeft }}</strong> days left.</p>
+            </div>
+          </div>
+          <p class="mt-3 mb-0" data-example="shared">{% if ex.shared.length %}Numbers the two share: {% for match in ex.shared %}{{ match.value }} ({{ match.cipherName }} and {{ match.dateLabel | lower }}){% if not loop.last %}, {% endif %}{% endfor %}.{% else %}This headline and this date share no number: none of the {{ newsCalculator.cipherCount }} cipher totals equals any of the date numbers. That is a useful thing to see, because with this many ciphers and sums a match is usually only a matter of time.{% endif %}</p>
+        </section>
+
+        <section class="content-panel p-4 p-lg-5 mt-4">
+          <h2 class="h5 mb-3">How the numbers are made</h2>
+          <ul class="mb-3">
+            <li><strong>Headline.</strong> Each letter gets its value in the cipher and the values are added. The <a href="/gematria-cipher-chart.html">gematria cipher chart</a> lists every letter in all {{ newsCalculator.cipherCount }} ciphers, and the <a href="/multi-cipher-calculator.html">multi-cipher calculator</a> breaks a word down letter by letter.</li>
+            <li><strong>Date.</strong> Written month first, as US news dates are. The five sums differ only in whether the year is split into two halves, cut to its last two digits, or broken into digits, and whether the month and day are broken into digits too.</li>
+            <li><strong>Day of the year.</strong> January 1 is day 1. Days left counts the days after the date to December 31, so the last day of the year has none left.</li>
+          </ul>
+          <p class="small text-muted mb-0 border-top pt-3">This site&rsquo;s main <a href="/calculator.html">calculator</a> uses Sumerian only and lists every word in its database with the same value. Methodology: <a href="/gematria-basics.html">basics</a> &middot; <a href="/how-to-use-gematria.html#test-the-match">how to test a match</a> &middot; <a href="/disclaimer.html">disclaimer</a>. Last updated <time datetime="2026-12-29">December 29, 2026</time>.</p>
+        </section>
+
+        <section id="faq" class="content-panel p-4 p-lg-5 mt-4" aria-labelledby="faq-heading">
+          <h2 id="faq-heading" class="h4 mb-3">Quick answers</h2>
+          <dl class="mb-0">
+            <dt class="h6 mt-3">What is a gematria news calculator?</dt>
+            <dd>A calculator for the two things news gematria compares: the words of a headline and the date of the event. It adds up the headline in each English cipher and the date in each of the usual date sums, so the numbers can be read side by side.</dd>
+
+            <dt class="h6 mt-3">How do you add up a date in gematria?</dt>
+            <dd>There are five common ways, all written month first. For {{ ex.dateLabel }}: {% for sum in ex.sums %}{{ sum.name | lower }}, {{ sum.working }} = {{ sum.total }}{% if not loop.last %}; {% endif %}{% endfor %}. It is also day {{ ex.dayOfYear }} of the year, with {{ ex.daysLeft }} days left.</dd>
+
+            <dt class="h6 mt-3">Is this the calculator from the gematria effect news videos?</dt>
+            <dd>No. Gematria.Today is independent and not affiliated with any news gematria channel. It uses the standard English ciphers and the common date sums, and names the method beside every number, so its results can be checked against any other calculator that does the same.</dd>
+
+            <dt class="h6 mt-3">Does a match between a headline and a date mean anything?</dt>
+            <dd>Not on its own. Seven ciphers against seven date numbers give forty-nine chances for a match, so most headlines share a number with most dates by arithmetic alone. Choose the cipher and the date sum before you look, and see the <a href="/disclaimer.html">disclaimer</a> for what gematria can and cannot show.</dd>
+          </dl>
+        </section>
+      </div>
+      <script type="module" src="/page-scripts/gematria-news-calculator-1.js"></script>
+    </main>
+{% footer %}
+    <script src="/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

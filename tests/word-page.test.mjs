@@ -3,13 +3,12 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 
 import onRequest, { cacheControlForStatus, parseRoute, renderWordPage, renderValuePage, isBaseRootValue, isIndexableWord, letterBreakdown, escapeHtml } from '../netlify/functions/word-page.mjs';
-import { buildSitemapIndex, buildUrlSet, pageLocs, escapeXml } from '../netlify/functions/sitemap-words-xml.mjs';
+import { buildWordsSitemapXml, escapeXml, wordSitemapEntries } from '../netlify/functions/_sitemap-words.mjs';
+import { FEATURED_WORDS } from '../netlify/functions/_featured-words.mjs';
 
 test('parseRoute reads the original request path', () => {
   // Netlify v2 functions receive the original URL, not the rewrite target, so
-  // redirect-injected query params never arrive. Reading only the query made
-  // /sitemap-words/2 fall through to index mode and return the index instead
-  // of a urlset.
+  // redirect-injected query params never arrive.
   assert.deepEqual(parseRoute('https://gematria.today/w/light'), { kind: 'word', key: 'light' });
   assert.deepEqual(parseRoute('https://gematria.today/v/336'), { kind: 'value', key: '336' });
   assert.deepEqual(parseRoute('https://gematria.today/w/as%20above'), { kind: 'word', key: 'as above' });
@@ -40,7 +39,7 @@ test('the word and value routes stay distinguishable through the rewrite', async
 test('functions read the computed value from withCachedJson payload', async () => {
   // withCachedJson returns { statusCode, payload, cached }. Reading .value
   // silently produced empty pages and an empty sitemap.
-  for (const file of ['word-page.mjs', 'sitemap-words-xml.mjs']) {
+  for (const file of ['word-page.mjs']) {
     const source = await fs.readFile(new URL(`../netlify/functions/${file}`, import.meta.url), 'utf8');
     assert.ok(!/cached\.value/.test(source), `${file} should read cached.payload, not cached.value`);
     assert.match(source, /cached\.payload/);
@@ -104,36 +103,40 @@ test('base-root detection matches the site definition', () => {
   assert.equal(isBaseRootValue(336), false);
 });
 
-test('the words sitemap is an index over fixed-size chunks', () => {
-  // A single sitemap over 30k+ words sorted every row and cached a
-  // multi-megabyte payload in one request, which returned 502.
-  const index = buildSitemapIndex(3);
-  assert.match(index, /^<\?xml version="1\.0" encoding="UTF-8"\?>/);
-  assert.match(index, /<sitemapindex/);
-  assert.match(index, /<loc>https:\/\/gematria\.today\/sitemap-words\/1<\/loc>/);
-  assert.match(index, /<loc>https:\/\/gematria\.today\/sitemap-words\/3<\/loc>/);
-  assert.match(buildSitemapIndex(0), /sitemap-words\/1/, 'must always list at least one chunk');
-});
-
-test('sitemap chunks emit value pages first, then words, correctly encoded', () => {
-  // Page 1 leads with the featured words, then the value pages.
-  assert.deepEqual(pageLocs({ page: 1, values: [6, 336], words: [] }).filter((loc) => loc.startsWith('/v/')), ['/v/6', '/v/336']);
-  // 'a&b' is not the shape of a word, so it is not published at all.
-  assert.deepEqual(pageLocs({ page: 2, values: [], words: ['light', 'A per se', 'a&b'] }), ['/w/light', '/w/A%20per%20se']);
-
-  const xml = buildUrlSet(['/w/light', '/w/a%26b']);
+test('the words sitemap is a plain urlset of the curated word pages', async () => {
+  const entries = wordSitemapEntries();
+  assert.equal(entries.length, FEATURED_WORDS.length, 'featured words plus search-earned words, nothing from the table');
+  const xml = buildWordsSitemapXml([{ path: '/w/light', lastmod: '2026-12-01' }, { path: '/w/a%26b' }]);
+  assert.match(xml, /^<\?xml version="1\.0" encoding="UTF-8"\?>/);
   assert.match(xml, /<urlset/);
-  assert.match(xml, /<loc>https:\/\/gematria\.today\/w\/light<\/loc>/);
+  assert.ok(!xml.includes('<sitemapindex'));
+  assert.match(xml, /<loc>https:\/\/gematria\.today\/w\/light<\/loc>\n    <lastmod>2026-12-01<\/lastmod>/);
   assert.ok(!xml.includes('/w/a&b<'), 'ampersands must not appear raw');
   assert.equal(escapeXml('a&b'), 'a&amp;b');
+  // An entry with no known date gets no <lastmod>, never a made-up one.
+  assert.match(xml, /<loc>https:\/\/gematria\.today\/w\/a%26b<\/loc>\n  <\/url>/);
+});
+
+test('the tracked sitemap-words.xml lists exactly the rule\'s pages, each with a real date', async () => {
+  const tracked = await fs.readFile(new URL('../sitemap-words.xml', import.meta.url), 'utf8');
+  const locs = [...tracked.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+  assert.deepEqual(locs, wordSitemapEntries().map((entry) => `https://gematria.today${entry.path}`));
+  const lastmods = [...tracked.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map((match) => match[1]);
+  for (const lastmod of lastmods) {
+    assert.match(lastmod, /^\d{4}-\d{2}-\d{2}$/);
+    assert.ok(lastmod <= new Date().toISOString().slice(0, 10), `${lastmod} is in the future`);
+  }
 });
 
 test('netlify.toml routes /w/, /v/ and the words sitemap', async () => {
   const toml = await fs.readFile(new URL('../netlify.toml', import.meta.url), 'utf8');
   assert.match(toml, /from = "\/w\/:word"/);
   assert.match(toml, /from = "\/v\/:value"/);
-  assert.match(toml, /from = "\/sitemap-words\.xml"/);
-  assert.match(toml, /from = "\/sitemap-words\/:page"/);
+  // The words sitemap is a static file now: no rewrite may shadow it with a
+  // function, and the old chunk URLs are gone.
+  assert.doesNotMatch(toml, /from = "\/sitemap-words\.xml"/);
+  assert.doesNotMatch(toml, /from = "\/sitemap-words\/:page"/);
+  assert.match(toml, /for = "\/sitemap-words\.xml"/);
 
   // These must precede the generated per-page block, or a future page named
   // "w" or "v" could shadow them.
@@ -167,14 +170,6 @@ test('every export-default function returns a Response, not a {statusCode} objec
   assert.deepEqual(offenders, [], `these export-default functions return a non-Response value: ${offenders.join(', ')}`);
 });
 
-test('the words sitemap reads its page number from the path', async () => {
-  // /sitemap-words/2 previously returned the sitemap index, because the page
-  // number was only ever read from a query parameter the runtime never passed.
-  const source = await fs.readFile(new URL('../netlify/functions/sitemap-words-xml.mjs', import.meta.url), 'utf8');
-  assert.match(source, /pathname\.match\(/, 'page number must come from the request path');
-  assert.match(source, /sitemap-words\\\/\(\\d\+\)/);
-});
-
 test('calculator results link out to the indexable word and value pages', async () => {
   // Without these the generated pages are reachable only from the sitemap.
   const source = await fs.readFile(new URL('../page-scripts/calculator-1.js', import.meta.url), 'utf8');
@@ -185,7 +180,7 @@ test('calculator results link out to the indexable word and value pages', async 
 });
 
 test('junk rows from the words table are not offered to search engines', () => {
-  // Real entries observed in /sitemap-words/2 before filtering.
+  // Real entries observed in the old database-driven words sitemap.
   const junk = ['*', '0', '45', '276', '-ol', '2 5 0 62 4', '<er>annoy</er>', '', '   '];
   for (const value of junk) {
     assert.equal(isIndexableWord(value), false, `${JSON.stringify(value)} should not be indexable`);
@@ -202,10 +197,9 @@ test('real words, including phrases and punctuation, stay indexable', () => {
 test('word pages 404 for junk instead of serving a thin page', async () => {
   const source = await fs.readFile(new URL('../netlify/functions/word-page.mjs', import.meta.url), 'utf8');
   assert.match(source, /!isIndexableWord\(route\.key\)/);
-  const sitemap = await fs.readFile(new URL('../netlify/functions/sitemap-words-xml.mjs', import.meta.url), 'utf8');
-  // Publishing is stricter than indexing: it also excludes slurs and rows with
-  // no search history.
-  assert.match(sitemap, /filter\(isPublishableWord\)|filter\(isPublishableRow\)/);
+  const sitemap = await fs.readFile(new URL('../netlify/functions/_sitemap-words.mjs', import.meta.url), 'utf8');
+  // Publishing is stricter than indexing: it also excludes slurs.
+  assert.match(sitemap, /isPublishableWord\(/);
 });
 
 test('unverified accounts outlive their verification link', async () => {
@@ -218,25 +212,10 @@ test('unverified accounts outlive their verification link', async () => {
   assert.ok(!/INTERVAL '24 hours'/.test(source), 'no 24-hour prune windows should remain');
 });
 
-test('a stale cached payload still cannot leak junk into the sitemap', () => {
-  // The filter used to run only inside the compute step, so entries cached
-  // before it existed kept being served for the six-hour TTL. Filtering at the
-  // output boundary makes the cache irrelevant to correctness.
-  const stale = ['*', '-ol', '0', '2 5 0 62 4', '276', '45', '<er>annoy</er>', 'A per se', 'ALGOL'];
-  const locs = pageLocs({ page: 2, values: [], words: stale });
-
-  assert.deepEqual(locs, ['/w/A%20per%20se', '/w/ALGOL']);
-
-  const xml = buildUrlSet(locs);
-  for (const junk of ['/w/*', '/w/0', '/w/276', '/w/45', '/w/-ol', '%3Cer%3E']) {
-    assert.ok(!xml.includes(junk), `${junk} must not appear in the sitemap`);
-  }
-});
-
-test('the sitemap cache key is versioned so filtering changes take effect at once', async () => {
-  const source = await fs.readFile(new URL('../netlify/functions/sitemap-words-xml.mjs', import.meta.url), 'utf8');
-  assert.match(source, /const CACHE_VERSION = \d+/);
-  assert.match(source, /v: CACHE_VERSION/);
+test('junk can never reach the words sitemap, even if listed by mistake', () => {
+  const junk = ['*', '-ol', '0', '2 5 0 62 4', '276', '45', '<er>annoy</er>'];
+  const paths = wordSitemapEntries({ featured: [], earned: [...junk, 'A per se', 'ALGOL'] }).map((entry) => entry.path);
+  assert.deepEqual(paths, ['/w/A%20per%20se', '/w/ALGOL']);
 });
 
 test('storage is never looser than rendering or publishing', async () => {
@@ -349,9 +328,6 @@ test('one lookup is no longer enough to publish a word page', async () => {
   assert.match(renderWordPage('light', 336, [], { noindex: true }), /content="noindex,follow"/);
   assert.match(renderWordPage('light', 336, []), /content="index,follow"/);
 
-  const sitemap = await fs.readFile(new URL('../netlify/functions/sitemap-words-xml.mjs', import.meta.url), 'utf8');
-  assert.match(sitemap, /search_count >= \$\{MIN_SEARCHES_FOR_INDEX\}/);
-  assert.ok(!/search_count > 0/.test(sitemap), 'the old one-lookup gate must be gone from the sitemap queries');
 });
 
 // --- Parity with the hand-authored pages (audit sprint 3) -------------------

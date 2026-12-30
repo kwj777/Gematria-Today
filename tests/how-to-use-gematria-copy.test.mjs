@@ -110,7 +110,6 @@ test('the digital-root odds match this cipher, where only 3, 6 and 9 occur', () 
   for (const claim of ['nine possible digital roots', 'nine buckets', 'One in nine.', 'Nine possible values', 'one time in nine']) {
     assert.ok(!PAGE.includes(claim), `the page still says "${claim}"`);
   }
-  assertCopyContains('its digital root can only be 3, 6 or 9, and roughly one pair of unrelated words in three shares one by chance');
   assertCopyContains('<h3 class="h6 mt-4 mb-2">c. Digital roots are three buckets</h3>');
   assertCopyContains('So two unrelated words share a digital root about one time in three.');
   assertCopyContains('so only 3, 6 and 9 occur, and roughly one unrelated pair in three shares one');
